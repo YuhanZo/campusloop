@@ -17,3 +17,6 @@ target/
 
 # Local AI tool settings
 .claude/settings.local.json
+
+# Instructor materials (local only)
+requirements/

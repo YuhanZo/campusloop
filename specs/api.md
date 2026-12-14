@@ -4,7 +4,7 @@ JSON over HTTP. The browser calls everything through the gateway at `/api`. The 
 
 ## Error format
 
-Every error response uses one shape:
+Every error response from the services uses one shape. `details` is always present (`{}` when empty).
 
 ```json
 { "error": "VALIDATION_FAILED", "message": "Readable summary.", "details": { } }
@@ -17,6 +17,10 @@ Every error response uses one shape:
 | 409 | `INSUFFICIENT_STOCK` | One or more lines exceed stock; `details.shortages` lists them |
 | 502 | `INVENTORY_UNAVAILABLE` | Order service cannot reach inventory |
 | 500 | `INTERNAL_ERROR` | Unexpected failure; no internal details exposed |
+| 404 | `NOT_FOUND` | Unknown path |
+| 405 | `METHOD_NOT_ALLOWED` | Wrong HTTP method; the `Allow` header lists the valid ones |
+
+Errors produced by the gateway itself (for example 502 when a service is not running) are outside this contract.
 
 ## Inventory service
 

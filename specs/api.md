@@ -29,10 +29,10 @@ Lists all items. Optional `?name=` filters by case-insensitive substring of the 
   {
     "id": "cl-001",
     "name": "TI-84 Plus Graphing Calculator",
-    "description": "Works perfectly; new batteries.",
+    "description": "Three calculators left over from a tutoring program. All tested, with fresh batteries.",
     "condition": "Good",
     "price": 45.00,
-    "availableQuantity": 1,
+    "availableQuantity": 3,
     "imageUrl": "/images/items/cl-001.webp",
     "category": { "id": "textbooks", "name": "Textbooks" },
     "seller": { "id": 1, "displayName": "Maya R.", "major": "Mechanical Engineering", "classYear": "Junior" }

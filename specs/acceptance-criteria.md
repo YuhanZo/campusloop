@@ -23,7 +23,7 @@ Format: Given / When / Then. Each criterion names its requirement and how it is 
 | AC-10 | FR-14 | `GET /api/inventory/items/{id}` returns 200 and the item; an unknown ID returns 404 with a JSON error. | U, I |
 | AC-11 | FR-14 | `GET /api/inventory/items?name=calc` returns items whose name contains "calc", case-insensitive; no match returns 200 and `[]`. | U, I |
 | AC-12 | FR-15 | A valid `POST /api/orders` returns 201 with a confirmation number and the server-computed total. | U, I |
-| AC-13 | FR-15 | A request with missing or invalid fields returns 400 with a message per field; nothing is written to the database. | U, I |
+| AC-13 | FR-15 | A request with missing, invalid or over-length fields (limits in `api.md`) returns 400 with a message per field; nothing is written to the database. | U, I |
 | AC-14 | FR-15 | An order for an unknown item returns 404; nothing is written. | U, I |
 | AC-15 | FR-15 | The order total uses database prices, not prices sent by the client. | U |
 | AC-16 | FR-15 | Duplicate lines for the same item are merged before the stock check. | U |
@@ -35,7 +35,8 @@ Format: Given / When / Then. Each criterion names its requirement and how it is 
 | AC-17 | FR-16 | A fresh start creates the schema and loads at least five items with no manual step. | I |
 | AC-18 | FR-17, FR-20 | Given item A with stock 3, when an order for 2 of A succeeds, then A's stock is 1 and the order, its line items, its shipping address and its payment reference exist in the database. | U, I |
 | AC-19 | FR-21 | Given item A with stock 3 and item B with stock 1, when an order asks for 1 of A and 2 of B, then the API returns 409 listing B (requested 2, available 1), and no stock changes and no order rows exist for it. | U, I |
-| AC-20 | FR-21 | Given two concurrent orders for the last unit of an item, then exactly one succeeds and stock never goes below 0. | U |
+| AC-19b | FR-21 | Given items A and B both pass the availability check, when B's stock drops before the transaction so that A's deduction succeeds and B's fails, then the API returns 409 listing B, A's stock is restored, and no order, line or address rows remain. Verified on MySQL. | U |
+| AC-20 | FR-21 | Given two concurrent orders for the last unit of an item, then exactly one succeeds, the other gets 409 with `available` 0, and stock never goes below 0. Verified on MySQL. | U, I |
 | AC-21 | FR-19 | After any order, no database column holds a card number or CVV; only a `PAY-…` reference is stored. Card data never appears in logs. | U, I |
 | AC-22 | FR-18 | The frontend and the services contain no item or order data; all of it comes from the database. | M (code review) |
 

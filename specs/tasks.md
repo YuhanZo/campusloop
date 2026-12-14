@@ -15,7 +15,7 @@ Status: ☐ to do · ◐ in progress · ☑ done. One task at a time; each ends 
 | T3.1 | Inventory service: port from Lab, remove AWS dependencies, new schema, endpoints per `api.md` | FR-13, FR-14 | ☐ |
 | T3.2 | Inventory unit tests | AC-10, AC-11 | ☐ |
 | T3.3 | Order service: port from Lab; validation, line merge, inventory check, transaction, mock payment, error format | FR-15, FR-17, FR-19–21 | ☐ |
-| T3.4 | Order unit tests: validation, totals, merge, success, insufficient stock rollback, concurrency, no card data | AC-12–16, AC-18–21 | ☐ |
+| T3.4 | Order unit tests: validation (incl. length limits), totals, merge, success, insufficient stock, rollback after partial deduction, concurrency, no card data; transaction tests on MySQL (Testcontainers) | AC-12–16, AC-18–21, AC-19b | ☐ |
 | T3.5 | Dockerfiles for both services | NFR-01 | ☐ |
 
 ## P4 Integration
@@ -32,7 +32,7 @@ Status: ☐ to do · ◐ in progress · ☑ done. One task at a time; each ends 
 | T5.3 | About Us and Contact Us | FR-03, FR-04 | ☐ |
 | T5.4 | Catalog, search, item detail with condition and seller | FR-05, FR-14 | ☐ |
 | T5.5 | Cart | FR-06 | ☐ |
-| T5.6 | Checkout: customer, shipping, payment, review, confirmation; validation and error display | FR-07–12 | ☐ |
+| T5.6 | Checkout: customer, shipping, payment, review, confirmation; validation (same length limits as the API) and error display | FR-07–12 | ☐ |
 | T5.7 | Frontend unit tests (validation, cart totals) | AC-04, AC-07 | ☐ |
 | T5.8 | Build the storefront into the gateway image | NFR-01 | ☐ |
 
@@ -40,8 +40,8 @@ Status: ☐ to do · ◐ in progress · ☑ done. One task at a time; each ends 
 | ID | Task | Covers | Status |
 |---|---|---|---|
 | T6.1 | `scripts/run-tests.sh`: all unit tests, output to `evidence/test-results/` | AC-24 | ☐ |
-| T6.2 | `scripts/verify-integration.sh`: success and insufficient-stock scenarios with database state | AC-25 | ☐ |
-| T6.3 | Code review; record findings, fixes and re-checks in `docs/review-findings.md` | NFR-06 | ☐ |
+| T6.2 | `scripts/verify-integration.sh`: success and insufficient-stock scenarios with database state; 400 and 404 requests leave no rows; concurrent orders for the last unit | AC-13, AC-14, AC-18–20, AC-25 | ☐ |
+| T6.3 | Code review, including a secrets check of the repository; record findings, fixes and re-checks in `docs/review-findings.md` | NFR-06, AC-26 | ☐ |
 | T6.4 | Manual checks with screenshots | AC-01–08, AC-22 | ☐ |
 | T6.5 | `docs/traceability-matrix.md`: requirement → code → test → result | FR-all | ☐ |
 | T6.6 | Clean-environment run following the README | AC-23 | ☐ |

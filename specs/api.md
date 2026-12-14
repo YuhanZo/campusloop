@@ -72,16 +72,22 @@ Request:
 
 Validation (server-side, also mirrored in the frontend):
 
+Maximum lengths match the database columns, so any input that passes validation can be stored.
+
 | Field | Rule |
 |---|---|
-| `customer.name` | required |
-| `customer.email` | required, valid email |
-| `items` | at least one line; `itemId` required; `quantity` integer ≥ 1 |
-| `shipping.recipientName`, `addressLine1`, `city` | required |
-| `shipping.addressLine2` | optional |
+| `customer.name` | required, ≤ 128 |
+| `customer.email` | required, valid email, ≤ 255 |
+| `items` | 1–50 distinct items after merging duplicates |
+| `items[].itemId` | required, ≤ 16 |
+| `items[].quantity` | integer ≥ 1; merged quantity per item ≤ 99 |
+| `shipping.recipientName` | required, ≤ 128 |
+| `shipping.addressLine1` | required, ≤ 255 |
+| `shipping.addressLine2` | optional, ≤ 255 |
+| `shipping.city` | required, ≤ 64 |
 | `shipping.state` | two-letter US state code |
 | `shipping.zip` | `12345` or `12345-6789` |
-| `payment.cardHolderName` | required |
+| `payment.cardHolderName` | required, ≤ 128 (not stored) |
 | `payment.cardNumber` | 13–19 digits |
 | `payment.expirationDate` | `MM/YY`, not in the past |
 | `payment.cvv` | 3–4 digits |
@@ -91,7 +97,7 @@ Processing order:
 2. Merge duplicate lines by `itemId`.
 3. Fetch each item from the inventory service (404 if unknown, 502 if unreachable) and check requested quantity against `availableQuantity` (409 if short).
 4. Compute the total from inventory prices.
-5. In one database transaction: deduct stock with the conditional update (409 and roll back if any line fails), take a mock payment reference, insert the order, its lines and its shipping address.
+5. In one database transaction: deduct stock line by line with the conditional update, take a mock payment reference, insert the order, its lines and its shipping address. If any deduction fails, read that item's current stock with a locking read in the same transaction, roll back everything, and return 409 with that value as `available`.
 6. Return the confirmation.
 
 The mock payment accepts any valid card and returns `PAY-<uuid>`. Card data is used in memory only: never stored, never logged.

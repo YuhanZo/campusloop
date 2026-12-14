@@ -51,7 +51,7 @@ Source: `requirements/` (CSE 5234 Take-Home Final, Option 1). Every item traces 
 | NFR-03 | Documented mapping to cloud-native services (API Gateway, Lambda, RDS). | §2 Technology |
 | NFR-04 | Automated unit tests for core business logic (inventory validation, totals, order handling), with actual results. | §5 Testing |
 | NFR-05 | Integration checks for a successful order and an insufficient-stock order, including database state. | §5 Testing |
-| NFR-06 | At least one review or test-driven correction documented; own decisions and verification steps identified. | §5 Testing |
+| NFR-06 | Document at least one review or test-driven correction if identified; if no defect is found, explain the checks performed. Identify own decisions and verification steps. | §5 Testing |
 | NFR-07 | Synthetic data only; no secrets, real customer data or payment credentials in the repository. | General |
 | NFR-08 | Chronological prompt log of every AI prompt (number or timestamp, tool, full prompt, task, output summary). | §4 Prompt log |
 | NFR-09 | Disclose AI tools and their contribution; cite external resources and reused code. | General |
@@ -63,7 +63,7 @@ Source: `requirements/` (CSE 5234 Take-Home Final, Option 1). Every item traces 
 | D-01 | Report | Name, option, numbered sections, labeled diagrams and tables: business context, architecture diagram, technology choices, development approach, review findings, test results, brief reflection. |
 | D-02 | GitHub repository | Source, README, configuration examples, schema and seed scripts, run and test commands; instructor access. |
 | D-03 | Prompt log | Per NFR-08, with supporting artifacts. |
-| D-04 | Demo recording | 5–8 minutes: storefront, successful order, insufficient-stock rejection, persistent database changes. |
+| D-04 | Demo recording | Suggested 5–8 minutes: storefront, successful order, insufficient-stock rejection, persistent database changes. |
 
 ## 5. Out of scope
 

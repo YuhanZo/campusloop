@@ -36,7 +36,7 @@ erDiagram
 | NAME | VARCHAR(128) | NOT NULL |
 | DESCRIPTION | TEXT | NOT NULL |
 | ITEM_CONDITION | VARCHAR(16) | NOT NULL; `New`, `Like New`, `Good`, `Fair` |
-| PRICE | DECIMAL(10,2) | NOT NULL, ≥ 0 |
+| PRICE | DECIMAL(10,2) | NOT NULL, 0–9,999.99 |
 | AVAILABLE_QUANTITY | INT | NOT NULL, ≥ 0 |
 | IMAGE_URL | VARCHAR(255) | nullable |
 | CATEGORY_ID | VARCHAR(32) | FK → CATEGORY, NOT NULL |
@@ -82,7 +82,8 @@ erDiagram
 - `CHECK (AVAILABLE_QUANTITY >= 0)` is the last line of defense against overselling.
 - Stock is deducted with a conditional update inside the order transaction:
   `UPDATE ITEM SET AVAILABLE_QUANTITY = AVAILABLE_QUANTITY - ? WHERE ID = ? AND AVAILABLE_QUANTITY >= ?`
-  Zero rows updated means insufficient stock, and the whole transaction rolls back.
+  Zero rows updated means insufficient stock: the current stock is read with `SELECT … FOR UPDATE` for the 409 response, and the whole transaction rolls back.
+- Totals cannot overflow: at most 50 items × 99 units × 9,999.99 ≈ 49.5 million, below the DECIMAL(10,2) maximum.
 - No table has a card number or CVV column.
 
 ## Seed data

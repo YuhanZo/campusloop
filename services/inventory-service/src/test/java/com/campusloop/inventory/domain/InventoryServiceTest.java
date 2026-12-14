@@ -9,6 +9,7 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 /** Pure unit tests of the service logic, with the mapper mocked. */
@@ -35,6 +36,13 @@ class InventoryServiceTest {
         when(mapper.findById("cl-001")).thenReturn(Optional.empty());
         assertThatThrownBy(() -> service.findById(" cl-001 ")).isInstanceOf(ItemNotFoundException.class);
         verify(mapper).findById("cl-001");
+    }
+
+    @Test
+    void idOutsideTheAllowedCharactersIsNotFoundWithoutQuerying() { // AC-16b
+        assertThatThrownBy(() -> service.findById("\u0107l-001")).isInstanceOf(ItemNotFoundException.class);
+        assertThatThrownBy(() -> service.findById("cl-0000000000000001")).isInstanceOf(ItemNotFoundException.class);
+        verifyNoInteractions(mapper);
     }
 
     @Test

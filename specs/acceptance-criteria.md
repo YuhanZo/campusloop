@@ -23,10 +23,11 @@ Format: Given / When / Then. Each criterion names its requirement and how it is 
 | AC-10 | FR-14 | `GET /api/inventory/items/{id}` returns 200 and the item; an unknown ID returns 404 with a JSON error. | U, I |
 | AC-11 | FR-14 | `GET /api/inventory/items?name=calc` returns items whose name contains "calc", case-insensitive; no match returns 200 and `[]`. | U, I |
 | AC-12 | FR-15 | A valid `POST /api/orders` returns 201 with a confirmation number and the server-computed total. | U, I |
-| AC-13 | FR-15 | A request with missing, invalid or over-length fields (limits in `api.md`) returns 400 with a message per field; nothing is written to the database. | U, I |
+| AC-13 | FR-15 | A request with missing, invalid or over-length fields (limits in `api.md`) returns 400 with a message per field; nothing is written to the database. Example: `quantity` of `1.9`, `2.0` or `"2"` returns 400 and leaves stock and orders unchanged. | U, I |
 | AC-14 | FR-15 | An order for an unknown item returns 404; nothing is written. | U, I |
 | AC-15 | FR-15 | The order total uses database prices, not prices sent by the client. | U |
 | AC-16 | FR-15 | Duplicate lines for the same item are merged before the limit and stock checks; two lines of 60 units of one item return 400. | U |
+| AC-16b | FR-15 | One item never becomes two lines: an item ID outside ASCII letters, digits and hyphens (e.g. `ćl-001`) returns 400 from the order API and 404 from the inventory API; and lines whose IDs resolve to the same inventory item are merged by that item's ID, with the limit rechecked. Stock and orders stay unchanged on rejection. | U, I |
 
 ## Data tier and integration
 

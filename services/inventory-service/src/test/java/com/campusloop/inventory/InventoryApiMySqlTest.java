@@ -51,6 +51,13 @@ class InventoryApiMySqlTest extends MySqlTestBase {
     }
 
     @Test
+    void accentedIdDoesNotMatchAnItem() throws Exception { // AC-16b: MySQL alone would match it to cl-001
+        mvc.perform(get("/api/inventory/items/{id}", "\u0107l-001"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error").value("ITEM_NOT_FOUND"));
+    }
+
+    @Test
     void searchesNameCaseInsensitively() throws Exception { // AC-11
         mvc.perform(get("/api/inventory/items").param("name", "calc"))
                 .andExpect(status().isOk())

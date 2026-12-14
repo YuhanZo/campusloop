@@ -46,7 +46,7 @@ Lists all items. Optional `?name=` filters by case-insensitive substring of the 
 No match for `name` returns `200` with `[]`.
 
 ### `GET /api/inventory/items/{id}`
-`200`: one item, same shape as above. `404`: `ITEM_NOT_FOUND`.
+`200`: one item, same shape as above. `404`: `ITEM_NOT_FOUND`, also for any ID that is not 1–16 ASCII letters, digits or hyphens (the same rule as the order service).
 
 ## Order service
 
@@ -83,8 +83,8 @@ Maximum lengths match the database columns, so any input that passes validation 
 | `customer.name` | required, ≤ 128 |
 | `customer.email` | required, valid email, ≤ 255 |
 | `items` | 1–50 distinct items after merging duplicates |
-| `items[].itemId` | required, ≤ 16 |
-| `items[].quantity` | integer ≥ 1; merged quantity per item ≤ 99 |
+| `items[].itemId` | required, ≤ 16, ASCII letters, digits and hyphens only |
+| `items[].quantity` | JSON integer ≥ 1 (decimals such as `1.9` or `2.0` and strings such as `"2"` are rejected); merged quantity per item ≤ 99 |
 | `shipping.recipientName` | required, ≤ 128 |
 | `shipping.addressLine1` | required, ≤ 255 |
 | `shipping.addressLine2` | optional, ≤ 255 |
@@ -100,7 +100,7 @@ Processing order:
 1. Validate each field and each line (400 on failure).
 2. Merge duplicate lines by `itemId`, adding quantities without overflow.
 3. Validate the merged limits: at most 50 items, at most 99 units per item (400 on failure).
-4. Fetch each item from the inventory service (404 if unknown, 502 if unreachable) and check requested quantity against `availableQuantity` (409 if short).
+4. Fetch each item from the inventory service (404 if unknown, 502 if unreachable). Merge again by the canonical ID that inventory returns, recheck the per-item limit (400), then check each quantity against `availableQuantity` (409 if short).
 5. Compute the total from inventory prices.
 6. In one database transaction: deduct stock with the conditional update, one item at a time in ascending `itemId` order (a fixed order, so concurrent orders cannot deadlock), take a mock payment reference, insert the order, its lines and its shipping address. If any deduction fails, read that item's current stock with a locking read in the same transaction, roll back everything, and return 409 with that value as `available`.
 7. Return the confirmation.

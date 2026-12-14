@@ -21,8 +21,16 @@ public class InventoryService {
         return mapper.findAll().stream().map(ItemRow::toItem).toList();
     }
 
+    /** Item IDs are ASCII letters, digits and hyphens (max 16), the same rule the order service applies. */
+    private static final java.util.regex.Pattern ITEM_ID = java.util.regex.Pattern.compile("[A-Za-z0-9-]{1,16}");
+
     public Item findById(String id) {
-        return mapper.findById(id.trim())
+        String trimmed = id.trim();
+        // Any other ID cannot exist; rejecting it here also avoids the database's accent-insensitive matching.
+        if (!ITEM_ID.matcher(trimmed).matches()) {
+            throw new ItemNotFoundException(id);
+        }
+        return mapper.findById(trimmed)
                 .map(ItemRow::toItem)
                 .orElseThrow(() -> new ItemNotFoundException(id));
     }

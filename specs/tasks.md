@@ -5,14 +5,14 @@ Status: ☐ to do · ◐ in progress · ☑ done. One task at a time; each ends 
 ## P2 Data tier
 | ID | Task | Covers | Status |
 |---|---|---|---|
-| T2.1 | `db/schema.sql`: tables and constraints from `data-model.md` | FR-16, FR-17, FR-19 | ☐ |
-| T2.2 | `db/seed.sql`: categories, sellers, ~20 items | FR-16 | ☐ |
-| T2.3 | `compose.yaml` with the MySQL service; schema and seed load on first start | AC-17 | ☐ |
+| T2.1 | `db/schema.sql`: tables and constraints from `data-model.md` | FR-16, FR-17, FR-19 | ☑ |
+| T2.2 | `db/seed.sql`: categories, sellers, ~20 items | FR-16 | ☑ |
+| T2.3 | `compose.yaml` with the MySQL service; schema and seed load on first start | AC-17 | ☑ |
 
 ## P3 Business tier
 | ID | Task | Covers | Status |
 |---|---|---|---|
-| T3.1 | Inventory service: port from Lab, remove AWS dependencies, new schema, endpoints per `api.md` | FR-13, FR-14 | ☐ |
+| T3.1 | Inventory service: port from Lab, remove AWS dependencies, new schema, endpoints per `api.md` | FR-13, FR-14 | ☑ |
 | T3.2 | Inventory unit tests | AC-10, AC-11 | ☐ |
 | T3.3 | Order service: port from Lab; validation, line merge, inventory check, transaction, mock payment, error format | FR-15, FR-17, FR-19–21 | ☐ |
 | T3.4 | Order unit tests: validation (incl. length limits), totals, merge, success, insufficient stock, rollback after partial deduction, concurrency, no card data; transaction tests on MySQL (Testcontainers), including opposite item order | AC-12–16, AC-18–21, AC-19b, AC-20b | ☐ |

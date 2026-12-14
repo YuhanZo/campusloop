@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campusloop.inventory.data.InventoryMapper">
+
+    <!-- ItemRow is an immutable record: map columns to its canonical constructor. -->
+    <resultMap id="itemRow" type="com.campusloop.inventory.data.ItemRow">
+        <constructor>
+            <idArg column="ID" javaType="java.lang.String"/>
+            <arg column="NAME" javaType="java.lang.String"/>
+            <arg column="DESCRIPTION" javaType="java.lang.String"/>
+            <arg column="ITEM_CONDITION" javaType="java.lang.String"/>
+            <arg column="PRICE" javaType="java.math.BigDecimal"/>
+            <arg column="AVAILABLE_QUANTITY" javaType="_int"/>
+            <arg column="IMAGE_URL" javaType="java.lang.String"/>
+            <arg column="CATEGORY_ID" javaType="java.lang.String"/>
+            <arg column="CATEGORY_NAME" javaType="java.lang.String"/>
+            <arg column="SELLER_ID" javaType="_long"/>
+            <arg column="SELLER_NAME" javaType="java.lang.String"/>
+            <arg column="SELLER_MAJOR" javaType="java.lang.String"/>
+            <arg column="SELLER_CLASS_YEAR" javaType="java.lang.String"/>
+        </constructor>
+    </resultMap>
+
+    <sql id="selectItems">
+        SELECT i.ID, i.NAME, i.DESCRIPTION, i.ITEM_CONDITION, i.PRICE, i.AVAILABLE_QUANTITY, i.IMAGE_URL,
+               c.ID AS CATEGORY_ID, c.NAME AS CATEGORY_NAME,
+               s.ID AS SELLER_ID, s.DISPLAY_NAME AS SELLER_NAME, s.MAJOR AS SELLER_MAJOR,
+               s.CLASS_YEAR AS SELLER_CLASS_YEAR
+        FROM ITEM i
+        JOIN CATEGORY c ON c.ID = i.CATEGORY_ID
+        JOIN SELLER s ON s.ID = i.SELLER_ID
+    </sql>
+
+    <select id="findAll" resultMap="itemRow">
+        <include refid="selectItems"/> ORDER BY i.ID
+    </select>
+
+    <!-- The column collation is case-insensitive, so CL-001 also matches cl-001. -->
+    <select id="findById" resultMap="itemRow">
+        <include refid="selectItems"/> WHERE i.ID = #{id}
+    </select>
+
+    <select id="findByName" resultMap="itemRow">
+        <include refid="selectItems"/> WHERE LOWER(i.NAME) LIKE #{pattern} ESCAPE '!' ORDER BY i.ID
+    </select>
+</mapper>

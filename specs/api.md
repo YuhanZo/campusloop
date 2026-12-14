@@ -93,12 +93,13 @@ Maximum lengths match the database columns, so any input that passes validation 
 | `payment.cvv` | 3–4 digits |
 
 Processing order:
-1. Validate the request (400 on failure).
-2. Merge duplicate lines by `itemId`.
-3. Fetch each item from the inventory service (404 if unknown, 502 if unreachable) and check requested quantity against `availableQuantity` (409 if short).
-4. Compute the total from inventory prices.
-5. In one database transaction: deduct stock line by line with the conditional update, take a mock payment reference, insert the order, its lines and its shipping address. If any deduction fails, read that item's current stock with a locking read in the same transaction, roll back everything, and return 409 with that value as `available`.
-6. Return the confirmation.
+1. Validate each field and each line (400 on failure).
+2. Merge duplicate lines by `itemId`, adding quantities without overflow.
+3. Validate the merged limits: at most 50 items, at most 99 units per item (400 on failure).
+4. Fetch each item from the inventory service (404 if unknown, 502 if unreachable) and check requested quantity against `availableQuantity` (409 if short).
+5. Compute the total from inventory prices.
+6. In one database transaction: deduct stock with the conditional update, one item at a time in ascending `itemId` order (a fixed order, so concurrent orders cannot deadlock), take a mock payment reference, insert the order, its lines and its shipping address. If any deduction fails, read that item's current stock with a locking read in the same transaction, roll back everything, and return 409 with that value as `available`.
+7. Return the confirmation.
 
 The mock payment accepts any valid card and returns `PAY-<uuid>`. Card data is used in memory only: never stored, never logged.
 

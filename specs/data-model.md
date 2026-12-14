@@ -80,7 +80,7 @@ erDiagram
 ## Integrity rules
 
 - `CHECK (AVAILABLE_QUANTITY >= 0)` is the last line of defense against overselling.
-- Stock is deducted with a conditional update inside the order transaction:
+- Stock is deducted with a conditional update inside the order transaction, one item at a time in ascending ID order so concurrent orders lock rows in the same order:
   `UPDATE ITEM SET AVAILABLE_QUANTITY = AVAILABLE_QUANTITY - ? WHERE ID = ? AND AVAILABLE_QUANTITY >= ?`
   Zero rows updated means insufficient stock: the current stock is read with `SELECT … FOR UPDATE` for the 409 response, and the whole transaction rolls back.
 - Totals cannot overflow: at most 50 items × 99 units × 9,999.99 ≈ 49.5 million, below the DECIMAL(10,2) maximum.

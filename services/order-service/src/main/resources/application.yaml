@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: order-service
+  # Connection settings come from the environment (compose passes them from .env).
+  datasource:
+    url: ${DB_URL:jdbc:mysql://db:3306/campusloop}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  # Numbers must arrive as JSON integers: reject 1.9 or 2.0 (no truncation) and "2" (no string coercion).
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+    mapper:
+      allow-coercion-of-scalars: false
+
+mybatis:
+  mapper-locations: classpath*:mapper/*.xml
+
+inventory:
+  # Inventory-management service on the internal network.
+  base-url: ${INVENTORY_BASE_URL:http://inventory-service:8081}
+
+server:
+  port: ${PORT:8082}

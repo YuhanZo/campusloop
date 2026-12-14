@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campusloop.order.data.OrderMapper">
+
+    <!-- Locks the row and rechecks stock: 0 rows updated means not enough stock. (Lab 9) -->
+    <update id="deductStock">
+        UPDATE ITEM SET AVAILABLE_QUANTITY = AVAILABLE_QUANTITY - #{quantity}
+        WHERE ID = #{itemId} AND AVAILABLE_QUANTITY &gt;= #{quantity}
+    </update>
+
+    <select id="lockAvailableQuantity" resultType="java.lang.Integer">
+        SELECT AVAILABLE_QUANTITY FROM ITEM WHERE ID = #{itemId} FOR UPDATE
+    </select>
+
+    <insert id="insertOrder" useGeneratedKeys="true" keyProperty="id" keyColumn="ID">
+        INSERT INTO CUSTOMER_ORDER (CUSTOMER_NAME, CUSTOMER_EMAIL, TOTAL, PAYMENT_REFERENCE, STATUS)
+        VALUES (#{customerName}, #{customerEmail}, #{total}, #{paymentReference}, 'Confirmed')
+    </insert>
+
+    <update id="setConfirmationNumber">
+        UPDATE CUSTOMER_ORDER SET CONFIRMATION_NUMBER = #{confirmationNumber} WHERE ID = #{id}
+    </update>
+
+    <!-- Name and price are snapshots taken at purchase time. -->
+    <insert id="insertLine">
+        INSERT INTO ORDER_LINE (ORDER_ID, ITEM_ID, ITEM_NAME, UNIT_PRICE, QUANTITY, LINE_TOTAL)
+        VALUES (#{orderId}, #{line.itemId}, #{line.name}, #{line.unitPrice}, #{line.quantity}, #{line.lineTotal})
+    </insert>
+
+    <insert id="insertShipping">
+        INSERT INTO SHIPPING_ADDRESS (ORDER_ID, RECIPIENT_NAME, ADDRESS_LINE_1, ADDRESS_LINE_2, CITY, STATE, ZIP)
+        VALUES (#{orderId}, TRIM(#{shipping.recipientName}), TRIM(#{shipping.addressLine1}),
+                NULLIF(TRIM(#{shipping.addressLine2}), ''), TRIM(#{shipping.city}), #{shipping.state}, #{shipping.zip})
+    </insert>
+</mapper>

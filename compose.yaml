@@ -1,0 +1,28 @@
+# CampusLoop local stack. Works with `docker compose` and `podman-compose`.
+# Copy .env.example to .env and set the passwords before the first start.
+
+services:
+  db:
+    image: docker.io/library/mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: campusloop
+      # Application user for the services; the services never use root.
+      MYSQL_USER: ${MYSQL_USER:?set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+    volumes:
+      # Run in name order on the first start only (empty data volume).
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro,Z
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro,Z
+      - db-data:/var/lib/mysql
+    healthcheck:
+      # Healthy only when the final server accepts TCP connections and the app user can read seed data.
+      # (During initialization a temporary socket-only server runs, so a plain ping is not enough.)
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -u \"$$MYSQL_USER\" -N -e \"SELECT ID FROM campusloop.ITEM WHERE ID = 'cl-001'\" | grep -q cl-001"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    # No published port: only the gateway is exposed (specs/architecture.md, Security).
+
+volumes:
+  db-data:

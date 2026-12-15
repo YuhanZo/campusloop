@@ -74,7 +74,8 @@ This sends five scenarios through the gateway (successful order, insufficient st
 | `gateway/` | nginx configuration and the image that builds and serves the storefront |
 | `scripts/` | `run-tests.sh`, `verify-integration.sh` |
 | `evidence/` | Test logs, database before/after records, screenshots |
-| `docs/` | Report, diagrams, review findings, plan, style research |
+| `docs/` | Report (`report.docx`, `report.pdf`), diagrams, review findings, plan, style research |
+| `recording/` | Demonstration video (5 minutes) and its narration script |
 | `compose.yaml`, `.env.example` | The local stack and its configuration template |
 
 ## API
@@ -101,7 +102,7 @@ Full contract: [`specs/api.md`](specs/api.md).
 
 ## Credits
 
-- Code adapted from the author's Lab 5–8 group project (CSE 5234 Autumn 2026); details and original authors are in [`docs/report.md`](docs/report.md), section 9.
+- Code adapted from the author's Lab 5–8 group project (CSE 5234 Autumn 2026); details and original authors are in the report ([`docs/report.pdf`](docs/report.pdf)), section 10.2.
 - Product photos: see [`frontend/public/images/items/CREDITS.md`](frontend/public/images/items/CREDITS.md).
 - Fonts: Cormorant Garamond and Nunito Sans (SIL Open Font License), self-hosted through Fontsource.
 - Built with Claude Code; see the AI-use statement in the report.

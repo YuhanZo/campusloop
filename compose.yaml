@@ -60,7 +60,10 @@ services:
       retries: 30
 
   gateway:
-    build: ./gateway
+    # Builds the storefront and nginx together, so the context is the repository root.
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
     image: campusloop/gateway
     ports:
       # Bound to this machine only.

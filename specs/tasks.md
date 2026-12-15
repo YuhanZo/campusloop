@@ -27,14 +27,14 @@ Status: ☐ to do · ◐ in progress · ☑ done. One task at a time; each ends 
 ## P5 Presentation tier
 | ID | Task | Covers | Status |
 |---|---|---|---|
-| T5.1 | Port the Lab frontend; point the API layer at the new contract | FR-05, FR-18 | ☐ |
-| T5.2 | CampusLoop UI: layout, navigation, footer, Home | FR-01, FR-02 | ☐ |
-| T5.3 | About Us and Contact Us | FR-03, FR-04 | ☐ |
-| T5.4 | Catalog, search, item detail with condition and seller | FR-05, FR-14 | ☐ |
-| T5.5 | Cart | FR-06 | ☐ |
-| T5.6 | Checkout: customer, shipping, payment, review, confirmation; validation (same length limits as the API) and error display | FR-07–12 | ☐ |
-| T5.7 | Frontend unit tests (validation, cart totals) | AC-04, AC-07 | ☐ |
-| T5.8 | Build the storefront into the gateway image | NFR-01 | ☐ |
+| T5.1 | Port the Lab frontend; point the API layer at the new contract | FR-05, FR-18 | ☑ |
+| T5.2 | CampusLoop UI: layout, navigation, footer, Home | FR-01, FR-02 | ☑ |
+| T5.3 | About Us and Contact Us | FR-03, FR-04 | ☑ |
+| T5.4 | Catalog, search, item detail with condition and seller | FR-05, FR-14 | ☑ |
+| T5.5 | Cart | FR-06 | ☑ |
+| T5.6 | Checkout: customer, shipping, payment, review, confirmation; validation (same length limits as the API) and error display | FR-07–12 | ☑ |
+| T5.7 | Frontend unit tests (validation, cart totals) | AC-04, AC-07 | ☑ |
+| T5.8 | Build the storefront into the gateway image | NFR-01 | ☑ |
 
 ## P6 Verification
 | ID | Task | Covers | Status |

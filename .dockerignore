@@ -1,0 +1,9 @@
+# Build context for the gateway image (repository root): send only what it needs.
+**/node_modules
+**/dist
+**/target
+.git
+.env
+requirements
+evidence
+prompt-log

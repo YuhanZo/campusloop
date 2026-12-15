@@ -9,8 +9,9 @@ dist/
 target/
 *.class
 
-# Logs and OS/editor files
+# Logs and OS/editor files (test logs under evidence/ are kept as evidence)
 *.log
+!evidence/**/*.log
 .DS_Store
 .idea/
 .vscode/

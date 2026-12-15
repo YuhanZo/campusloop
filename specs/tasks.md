@@ -52,7 +52,7 @@ Status: ☐ to do · ◐ in progress · ☑ done. One task at a time; each ends 
 | T7.1 | `README.md`: setup, run, test, layout | NFR-02 | ☑ |
 | T7.2 | Diagrams: architecture, ER | D-01 | ☑ |
 | T7.3 | Report | D-01, NFR-03, NFR-09 | ☑ |
-| T7.4 | Prompt log | NFR-08, D-03 | ☐ |
+| T7.4 | Prompt log | NFR-08, D-03 | ☑ |
 
 ## P8 Demo and submission
 | ID | Task | Covers | Status |

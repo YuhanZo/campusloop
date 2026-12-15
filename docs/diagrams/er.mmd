@@ -1,0 +1,57 @@
+%% Figure 4. Data model (db/schema.sql).
+erDiagram
+    CATEGORY ||--o{ ITEM : groups
+    SELLER ||--o{ ITEM : lists
+    CUSTOMER_ORDER ||--|{ ORDER_LINE : contains
+    ITEM ||--o{ ORDER_LINE : "ordered as"
+    CUSTOMER_ORDER ||--|| SHIPPING_ADDRESS : "ships to"
+    CATEGORY {
+        varchar ID PK
+        varchar NAME
+    }
+    SELLER {
+        bigint ID PK
+        varchar DISPLAY_NAME
+        varchar MAJOR
+        varchar CLASS_YEAR
+    }
+    ITEM {
+        varchar ID PK
+        varchar NAME
+        text DESCRIPTION
+        varchar ITEM_CONDITION "New, Like New, Good, Fair"
+        decimal PRICE "0 to 9999.99"
+        int AVAILABLE_QUANTITY "never below 0"
+        varchar IMAGE_URL
+        varchar CATEGORY_ID FK
+        bigint SELLER_ID FK
+    }
+    CUSTOMER_ORDER {
+        bigint ID PK
+        varchar CONFIRMATION_NUMBER UK "CL-000042"
+        varchar CUSTOMER_NAME
+        varchar CUSTOMER_EMAIL
+        decimal TOTAL
+        varchar PAYMENT_REFERENCE "mock PAY-uuid, no card data"
+        varchar STATUS
+        timestamp CREATED_AT
+    }
+    ORDER_LINE {
+        bigint ID PK
+        bigint ORDER_ID FK
+        varchar ITEM_ID FK
+        varchar ITEM_NAME "snapshot"
+        decimal UNIT_PRICE "snapshot"
+        int QUANTITY
+        decimal LINE_TOTAL
+    }
+    SHIPPING_ADDRESS {
+        bigint ID PK
+        bigint ORDER_ID FK, UK
+        varchar RECIPIENT_NAME
+        varchar ADDRESS_LINE_1
+        varchar ADDRESS_LINE_2
+        varchar CITY
+        char STATE
+        varchar ZIP
+    }

@@ -1,0 +1,16 @@
+%% Figure 3. Mapping of the local components to AWS services.
+flowchart LR
+    U(["Browser"]) -- HTTPS --> AMP["Amplify Hosting<br/>(storefront)"]
+    U -- "HTTPS /api/*" --> APIGW["API Gateway (REST)"]
+    APIGW -- "Lambda proxy" --> L1["Lambda: inventory-management<br/>(Java 21)"]
+    APIGW -- "Lambda proxy" --> L2["Lambda: order-processing<br/>(Java 21)"]
+    L2 -- "HTTPS via API Gateway" --> APIGW
+    subgraph VPC["VPC: private subnets"]
+        RDS[("RDS for MySQL")]
+    end
+    L1 -- JDBC --> RDS
+    L2 -- JDBC --> RDS
+    SM["Secrets Manager<br/>(DB credentials)"] -. read at start .-> L1
+    SM -. read at start .-> L2
+    L1 -. logs .-> CW["CloudWatch Logs"]
+    L2 -. logs .-> CW

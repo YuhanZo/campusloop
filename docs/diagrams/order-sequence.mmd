@@ -1,0 +1,36 @@
+%% Figure 2. Placing an order: POST /api/orders. All calls are synchronous.
+sequenceDiagram
+    autonumber
+    actor B as Browser
+    participant G as Gateway
+    participant O as Order service
+    participant I as Inventory service
+    participant D as MySQL
+    B->>G: POST /api/orders (customer, items, shipping, payment)
+    G->>O: forward
+    O->>O: validate fields, merge duplicate lines, check limits
+    alt invalid
+        O-->>B: 400 VALIDATION_FAILED (per-field messages)
+    end
+    loop each item, ascending ID
+        O->>I: GET /api/inventory/items/{id}
+        I->>D: SELECT item
+        I-->>O: item with price and stock (404 if unknown)
+    end
+    alt some line exceeds stock
+        O-->>B: 409 INSUFFICIENT_STOCK (every short line)
+    else stock available
+        O->>D: BEGIN
+        loop each line, ascending ID
+            O->>D: UPDATE stock = stock - qty WHERE stock >= qty
+        end
+        alt an update changes 0 rows (sold meanwhile)
+            O->>D: SELECT stock FOR UPDATE, then ROLLBACK
+            O-->>B: 409 INSUFFICIENT_STOCK (current stock)
+        else all deducted
+            O->>O: mock payment returns PAY-uuid
+            O->>D: INSERT order, lines and address, set CL-number
+            O->>D: COMMIT
+            O-->>B: 201 confirmation number, total, lines
+        end
+    end

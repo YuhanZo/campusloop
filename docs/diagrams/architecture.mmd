@@ -1,0 +1,23 @@
+%% Figure 1. Logical architecture (local deployment). Arrows point from caller to callee.
+flowchart TB
+    U(["Student's browser"])
+    subgraph Presentation["Presentation tier"]
+        GW["Gateway (nginx)<br/>routes /api/*, serves storefront"]
+        FE["Storefront (React SPA)<br/>catalog · bag · checkout"]
+    end
+    subgraph Business["Business tier"]
+        INV["Inventory-management service<br/>list · look up by ID or name"]
+        ORD["Order-processing service<br/>validate · check stock · place order<br/>+ mock payment"]
+    end
+    subgraph Data["Data tier"]
+        DB[("MySQL 8.4<br/>items · sellers · orders")]
+    end
+    U -- "HTTP: pages, assets" --> GW
+    GW -- "serves static files" --> FE
+    U -- "HTTP/JSON: /api/inventory/items" --> GW
+    U -- "HTTP/JSON: POST /api/orders" --> GW
+    GW -- "HTTP/JSON (REST)" --> INV
+    GW -- "HTTP/JSON (REST)" --> ORD
+    ORD -- "HTTP/JSON: GET item (availability)" --> INV
+    INV -- "JDBC: read items" --> DB
+    ORD -- "JDBC: one transaction<br/>(deduct stock, save order)" --> DB

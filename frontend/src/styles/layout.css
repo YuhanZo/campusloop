@@ -1,0 +1,131 @@
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.app main { flex: 1; padding-bottom: var(--space-7); }
+
+/* ---------- Navigation bar ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--color-border);
+}
+@supports (backdrop-filter: blur(12px)) {
+  .nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); }
+}
+.nav::after {
+  /* the dawn-to-dusk accent line */
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-primary) 60%, var(--color-night));
+  opacity: 0.7;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 64px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.625rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.brand svg { color: var(--color-gold); }
+.nav-links { display: flex; gap: var(--space-1); margin-left: auto; align-items: center; }
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.nav-links a:hover { background: var(--color-surface-alt); color: var(--color-text); }
+.nav-links a[aria-current='page'] { color: var(--color-primary); }
+.nav-search { order: 3; flex-basis: 100%; padding-bottom: var(--space-3); }
+.nav-search form { display: flex; gap: var(--space-2); }
+.nav-search input {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  background: var(--color-surface);
+}
+@media (min-width: 900px) {
+  .nav-search { order: 0; flex-basis: 340px; padding: 0; margin-left: var(--space-4); }
+}
+.cart-link { position: relative; }
+.cart-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.cart-count.pop { animation: pop 250ms ease-out; }
+@keyframes pop {
+  50% { transform: scale(1.25); }
+}
+
+/* ---------- Footer: the night band with a faint star field ---------- */
+.footer {
+  position: relative;
+  background: var(--color-night);
+  color: var(--color-text-muted-on-night);
+  padding: var(--space-7) 0 var(--space-5);
+  overflow: hidden;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 34% 68%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 58% 30%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 76% 74%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 90% 18%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 22% 86%, #fff 99%, transparent);
+  opacity: 0.25;
+  pointer-events: none;
+}
+.footer-grid { position: relative; display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+.footer .brand { color: var(--color-text-on-night); }
+.footer h2 {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold-on-night);
+}
+.footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.footer a { color: var(--color-text-on-night); }
+.footer a:hover { color: var(--color-gold-on-night); }
+.footer :focus-visible { outline-color: var(--color-gold-on-night); }
+.footer-note {
+  position: relative;
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(201, 190, 224, 0.25);
+  font-size: 0.875rem;
+}

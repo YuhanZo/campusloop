@@ -1,0 +1,49 @@
+/* "Dawn & Dusk" design tokens (docs/design/style-research.md, section 8A). */
+:root {
+  --color-bg: #fbf8f4;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3eef8;
+  --color-night: #1e1838;
+  --color-night-2: #2a2250;
+  --color-primary: #4b3a8c;
+  --color-primary-hover: #3a2c70;
+  --color-gold: #c9a24b; /* decoration only: never text on light backgrounds */
+  --color-gold-text: #7a5d19; /* darker than the report's #8A6A1F so it passes AA on the lavender bands too */
+  --color-gold-on-night: #e2c27a;
+  --color-rose: #b04a6e;
+  --color-text: #2a2238;
+  --color-text-muted: #5e5670;
+  --color-text-on-night: #f5f0ff;
+  --color-text-muted-on-night: #c9bee0;
+  --color-border: #e3daec;
+  --color-border-strong: #8e7fa6;
+  --color-success: #2e7d5b;
+  --color-success-text: #1f5c43;
+  --color-success-bg: #e3f4ec;
+  --color-warning: #9a6700;
+  --color-warning-text: #7a5200;
+  --color-warning-bg: #fdf1d6;
+  --color-error: #b3261e;
+  --color-error-text: #8c1d18;
+  --color-error-bg: #fbe4e2;
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 8px rgba(42, 34, 56, 0.06);
+  --shadow-hover: 0 8px 24px rgba(42, 34, 56, 0.12);
+  --focus-ring: 3px solid var(--color-primary);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --content-width: 1200px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

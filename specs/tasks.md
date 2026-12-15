@@ -21,8 +21,8 @@ Status: ☐ to do · ◐ in progress · ☑ done. One task at a time; each ends 
 ## P4 Integration
 | ID | Task | Covers | Status |
 |---|---|---|---|
-| T4.1 | `gateway/nginx.conf`: static files and `/api` routing | NFR-01 | ☐ |
-| T4.2 | Full `compose.yaml` and `.env.example` | NFR-02, NFR-07 | ☐ |
+| T4.1 | `gateway/nginx.conf`: static files and `/api` routing | NFR-01 | ☑ |
+| T4.2 | Full `compose.yaml` and `.env.example` | NFR-02, NFR-07 | ☑ |
 
 ## P5 Presentation tier
 | ID | Task | Covers | Status |

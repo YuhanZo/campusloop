@@ -1,5 +1,6 @@
 # CampusLoop local stack. Works with `docker compose` and `podman-compose`.
-# Copy .env.example to .env and set the passwords before the first start.
+# Copy .env.example to .env and set the passwords, then: docker compose up --build
+# Storefront and API: http://localhost:8080 (GATEWAY_PORT in .env). Only the gateway is published.
 
 services:
   db:
@@ -22,7 +23,53 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
-    # No published port: only the gateway is exposed (specs/architecture.md, Security).
+
+  inventory-service:
+    build: ./services/inventory-service
+    image: campusloop/inventory-service
+    environment:
+      DB_URL: jdbc:mysql://db:3306/campusloop
+      DB_USERNAME: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8081"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  order-service:
+    build: ./services/order-service
+    image: campusloop/order-service
+    environment:
+      DB_URL: jdbc:mysql://db:3306/campusloop
+      DB_USERNAME: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      INVENTORY_BASE_URL: http://inventory-service:8081
+    depends_on:
+      db:
+        condition: service_healthy
+      inventory-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8082"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  gateway:
+    build: ./gateway
+    image: campusloop/gateway
+    ports:
+      # Bound to this machine only.
+      - "127.0.0.1:${GATEWAY_PORT:-8080}:80"
+    depends_on:
+      inventory-service:
+        condition: service_healthy
+      order-service:
+        condition: service_healthy
 
 volumes:
   db-data:

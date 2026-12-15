@@ -13,7 +13,7 @@
 [INFO] Nothing to compile - all classes are up to date.
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ order-service ---
-[INFO] skip non existing resourceDirectory /home/bellazhou/project/cse5234/cse5234_final/services/order-service/src/test/resources
+[INFO] skip non existing resourceDirectory ~/project/cse5234/cse5234_final/services/order-service/src/test/resources
 [INFO] 
 [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ order-service ---
 [INFO] Nothing to compile - all classes are up to date.
@@ -25,10 +25,10 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.campusloop.order.api.OrderControllerTest
-22:13:09.453 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.campusloop.order.api.OrderControllerTest]: OrderControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-22:13:09.542 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.campusloop.order.OrderApplication for test class com.campusloop.order.api.OrderControllerTest
-22:13:09.543 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.campusloop.order.api.OrderControllerTest]: OrderControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-22:13:09.548 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.campusloop.order.OrderApplication for test class com.campusloop.order.api.OrderControllerTest
+22:27:42.214 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.campusloop.order.api.OrderControllerTest]: OrderControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:27:42.291 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.campusloop.order.OrderApplication for test class com.campusloop.order.api.OrderControllerTest
+22:27:42.292 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.campusloop.order.api.OrderControllerTest]: OrderControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:27:42.299 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.campusloop.order.OrderApplication for test class com.campusloop.order.api.OrderControllerTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -39,19 +39,19 @@
 
  :: Spring Boot ::                (v4.1.1)
 
-2026-12-14T22:13:09.847-05:00  INFO 490506 --- [order-service] [           main] c.c.order.api.OrderControllerTest        : Starting OrderControllerTest using Java 21.0.13.1 with PID 490506 (started by bellazhou in /home/bellazhou/project/cse5234/cse5234_final/services/order-service)
-2026-12-14T22:13:09.848-05:00  INFO 490506 --- [order-service] [           main] c.c.order.api.OrderControllerTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-14T22:27:42.530-05:00  INFO 519044 --- [order-service] [           main] c.c.order.api.OrderControllerTest        : Starting OrderControllerTest using Java 21.0.13.1 with PID 519044 (started by <user> in ~/project/cse5234/cse5234_final/services/order-service)
+2026-12-14T22:27:42.534-05:00  INFO 519044 --- [order-service] [           main] c.c.order.api.OrderControllerTest        : No active profile set, falling back to 1 default profile: "default"
 Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
 OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
-WARNING: A Java agent has been loaded dynamically (/home/bellazhou/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.11/byte-buddy-agent-1.18.11.jar)
+WARNING: A Java agent has been loaded dynamically (~/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.11/byte-buddy-agent-1.18.11.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
-2026-12-14T22:13:10.861-05:00  INFO 490506 --- [order-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-14T22:13:10.861-05:00  INFO 490506 --- [order-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-14T22:13:10.864-05:00  INFO 490506 --- [order-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
-2026-12-14T22:13:10.883-05:00  INFO 490506 --- [order-service] [           main] c.c.order.api.OrderControllerTest        : Started OrderControllerTest in 1.297 seconds (process running for 1.952)
-2026-12-14T22:13:11.225-05:00 ERROR 490506 --- [order-service] [           main] com.campusloop.order.api.ErrorHandler    : Unexpected error
+2026-12-14T22:27:43.647-05:00  INFO 519044 --- [order-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-14T22:27:43.647-05:00  INFO 519044 --- [order-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-14T22:27:43.649-05:00  INFO 519044 --- [order-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-14T22:27:43.675-05:00  INFO 519044 --- [order-service] [           main] c.c.order.api.OrderControllerTest        : Started OrderControllerTest in 1.342 seconds (process running for 1.978)
+2026-12-14T22:27:43.974-05:00 ERROR 519044 --- [order-service] [           main] com.campusloop.order.api.ErrorHandler    : Unexpected error
 
 java.lang.IllegalStateException: SQL secret detail
 	at com.campusloop.order.domain.OrderService.place(OrderService.java:36) ~[classes/:na]
@@ -171,7 +171,7 @@ java.lang.IllegalStateException: SQL secret detail
 	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
 
-2026-12-14T22:13:11.250-05:00 ERROR 490506 --- [order-service] [           main] com.campusloop.order.api.ErrorHandler    : Inventory service call failed
+2026-12-14T22:27:43.999-05:00 ERROR 519044 --- [order-service] [           main] com.campusloop.order.api.ErrorHandler    : Inventory service call failed
 
 com.campusloop.order.inventory.InventoryUnavailableException: down
 	at com.campusloop.order.domain.OrderService.place(OrderService.java:36) ~[classes/:na]
@@ -291,45 +291,45 @@ com.campusloop.order.inventory.InventoryUnavailableException: down
 	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
 
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.904 s -- in com.campusloop.order.api.OrderControllerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.885 s -- in com.campusloop.order.api.OrderControllerTest
 [INFO] Running com.campusloop.order.domain.OrderPlacementServiceTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.206 s -- in com.campusloop.order.domain.OrderPlacementServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.121 s -- in com.campusloop.order.domain.OrderPlacementServiceTest
 [INFO] Running com.campusloop.order.domain.OrderServiceTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.159 s -- in com.campusloop.order.domain.OrderServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in com.campusloop.order.domain.OrderServiceTest
 [INFO] Running com.campusloop.order.domain.OrderValidatorTest
-[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.campusloop.order.domain.OrderValidatorTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.campusloop.order.domain.OrderValidatorTest
 [INFO] Running com.campusloop.order.domain.PricingAndPaymentTest
-2026-12-14T22:13:11.686-05:00  INFO 490506 --- [order-service] [           main] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-cb7ed497-37d5-4134-a2c0-26127897d129 for 10.00
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.campusloop.order.domain.PricingAndPaymentTest
+2026-12-14T22:27:44.298-05:00  INFO 519044 --- [order-service] [           main] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-62225b64-3906-4ec5-b644-64ce2134d2ac for 10.00
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.campusloop.order.domain.PricingAndPaymentTest
 [INFO] Running com.campusloop.order.OrderApiMySqlTest
-2026-12-14T22:13:11.714-05:00  INFO 490506 --- [order-service] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
-2026-12-14T22:13:11.715-05:00  INFO 490506 --- [order-service] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
-2026-12-14T22:13:11.723-05:00  INFO 490506 --- [order-service] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
-2026-12-14T22:13:12.095-05:00  INFO 490506 --- [order-service] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with Environment variables, system properties and defaults. Resolved dockerHost=unix:///run/user/1000/podman/podman.sock
-2026-12-14T22:13:12.096-05:00  INFO 490506 --- [order-service] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
-2026-12-14T22:13:12.151-05:00  INFO 490506 --- [order-service] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+2026-12-14T22:27:44.322-05:00  INFO 519044 --- [order-service] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-14T22:27:44.323-05:00  INFO 519044 --- [order-service] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-14T22:27:44.330-05:00  INFO 519044 --- [order-service] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-14T22:27:44.689-05:00  INFO 519044 --- [order-service] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with Environment variables, system properties and defaults. Resolved dockerHost=unix:///run/user/1000/podman/podman.sock
+2026-12-14T22:27:44.690-05:00  INFO 519044 --- [order-service] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-14T22:27:44.756-05:00  INFO 519044 --- [order-service] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
   Server Version: 5.8.9
   API Version: 1.44
   Operating System: fedora
   Total Memory: 31559 MB
-2026-12-14T22:13:12.215-05:00  INFO 490506 --- [order-service] [           main] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
-2026-12-14T22:13:12.218-05:00  INFO 490506 --- [order-service] [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /home/bellazhou/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/bellazhou/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
-2026-12-14T22:13:12.260-05:00  INFO 490506 --- [order-service] [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 6279f9fcbb60a919271aaf31d8b90a26414ecc81d6a4344758e18f27506a43bc
-2026-12-14T22:13:12.538-05:00  INFO 490506 --- [order-service] [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.323051888S
-2026-12-14T22:13:12.541-05:00  INFO 490506 --- [order-service] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
-2026-12-14T22:13:12.541-05:00  INFO 490506 --- [order-service] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
-2026-12-14T22:13:12.542-05:00  INFO 490506 --- [order-service] [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
-2026-12-14T22:13:12.542-05:00  INFO 490506 --- [order-service] [           main] tc.docker.io/library/mysql:8.4           : Creating container for image: docker.io/library/mysql:8.4
-2026-12-14T22:13:12.542-05:00  INFO 490506 --- [order-service] [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: docker.io/library/mysql:8.4, configFile: /home/bellazhou/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/bellazhou/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
-2026-12-14T22:13:12.666-05:00  INFO 490506 --- [order-service] [           main] tc.docker.io/library/mysql:8.4           : Container docker.io/library/mysql:8.4 is starting: 6d2affc1b25a4828582a9964860c92d9b689e895c18ac4936b1ed37e14942943
-2026-12-14T22:13:12.806-05:00  INFO 490506 --- [order-service] [           main] tc.docker.io/library/mysql:8.4           : Waiting for database connection to become available at jdbc:mysql://localhost:35339/campusloop using query 'SELECT 1'
-2026-12-14T22:13:18.145-05:00  INFO 490506 --- [order-service] [           main] tc.docker.io/library/mysql:8.4           : Container docker.io/library/mysql:8.4 started in PT5.602914619S
-2026-12-14T22:13:18.145-05:00  INFO 490506 --- [order-service] [           main] tc.docker.io/library/mysql:8.4           : Container is started (JDBC URL: jdbc:mysql://localhost:35339/campusloop)
-2026-12-14T22:13:18.147-05:00  INFO 490506 --- [order-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campusloop.order.OrderApiMySqlTest]: OrderApiMySqlTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-14T22:13:18.154-05:00  INFO 490506 --- [order-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campusloop.order.OrderApplication for test class com.campusloop.order.OrderApiMySqlTest
-2026-12-14T22:13:18.156-05:00  INFO 490506 --- [order-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campusloop.order.OrderApiMySqlTest]: OrderApiMySqlTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-14T22:13:18.156-05:00  INFO 490506 --- [order-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campusloop.order.MySqlTestBase]: MySqlTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-14T22:13:18.158-05:00  INFO 490506 --- [order-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campusloop.order.OrderApplication for test class com.campusloop.order.OrderApiMySqlTest
+2026-12-14T22:27:44.828-05:00  INFO 519044 --- [order-service] [           main] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-12-14T22:27:44.831-05:00  INFO 519044 --- [order-service] [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: ~/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: ~/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-14T22:27:44.890-05:00  INFO 519044 --- [order-service] [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: 096361f15719528ece374c372c5dfc82506368e68991696a182a695b242b3859
+2026-12-14T22:27:45.288-05:00  INFO 519044 --- [order-service] [           main] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.460456203S
+2026-12-14T22:27:45.293-05:00  INFO 519044 --- [order-service] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-14T22:27:45.293-05:00  INFO 519044 --- [order-service] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-14T22:27:45.293-05:00  INFO 519044 --- [order-service] [           main] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-12-14T22:27:45.293-05:00  INFO 519044 --- [order-service] [           main] tc.docker.io/library/mysql:8.4           : Creating container for image: docker.io/library/mysql:8.4
+2026-12-14T22:27:45.294-05:00  INFO 519044 --- [order-service] [           main] o.t.utility.RegistryAuthLocator          : Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: docker.io/library/mysql:8.4, configFile: ~/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: ~/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2026-12-14T22:27:45.424-05:00  INFO 519044 --- [order-service] [           main] tc.docker.io/library/mysql:8.4           : Container docker.io/library/mysql:8.4 is starting: 27469215fb046820816027de65a8205a75bcc6bef4e848351a8dc8c670b3d9fe
+2026-12-14T22:27:45.539-05:00  INFO 519044 --- [order-service] [           main] tc.docker.io/library/mysql:8.4           : Waiting for database connection to become available at jdbc:mysql://localhost:46265/campusloop using query 'SELECT 1'
+2026-12-14T22:27:50.911-05:00  INFO 519044 --- [order-service] [           main] tc.docker.io/library/mysql:8.4           : Container docker.io/library/mysql:8.4 started in PT5.617336439S
+2026-12-14T22:27:50.911-05:00  INFO 519044 --- [order-service] [           main] tc.docker.io/library/mysql:8.4           : Container is started (JDBC URL: jdbc:mysql://localhost:46265/campusloop)
+2026-12-14T22:27:50.914-05:00  INFO 519044 --- [order-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campusloop.order.OrderApiMySqlTest]: OrderApiMySqlTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-14T22:27:50.928-05:00  INFO 519044 --- [order-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campusloop.order.OrderApplication for test class com.campusloop.order.OrderApiMySqlTest
+2026-12-14T22:27:50.931-05:00  INFO 519044 --- [order-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campusloop.order.OrderApiMySqlTest]: OrderApiMySqlTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-14T22:27:50.932-05:00  INFO 519044 --- [order-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.campusloop.order.MySqlTestBase]: MySqlTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-14T22:27:50.936-05:00  INFO 519044 --- [order-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.campusloop.order.OrderApplication for test class com.campusloop.order.OrderApiMySqlTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -340,59 +340,59 @@ com.campusloop.order.inventory.InventoryUnavailableException: down
 
  :: Spring Boot ::                (v4.1.1)
 
-2026-12-14T22:13:18.177-05:00  INFO 490506 --- [order-service] [           main] com.campusloop.order.OrderApiMySqlTest   : Starting OrderApiMySqlTest using Java 21.0.13.1 with PID 490506 (started by bellazhou in /home/bellazhou/project/cse5234/cse5234_final/services/order-service)
-2026-12-14T22:13:18.177-05:00  INFO 490506 --- [order-service] [           main] com.campusloop.order.OrderApiMySqlTest   : No active profile set, falling back to 1 default profile: "default"
-2026-12-14T22:13:18.684-05:00  INFO 490506 --- [order-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-14T22:13:18.684-05:00  INFO 490506 --- [order-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-14T22:13:18.685-05:00  INFO 490506 --- [order-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-14T22:13:18.691-05:00  INFO 490506 --- [order-service] [           main] com.campusloop.order.OrderApiMySqlTest   : Started OrderApiMySqlTest in 0.529 seconds (process running for 9.759)
-2026-12-14T22:13:18.700-05:00  INFO 490506 --- [order-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-14T22:13:18.825-05:00  INFO 490506 --- [order-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@19cc697c
-2026-12-14T22:13:18.827-05:00  INFO 490506 --- [order-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-12-14T22:13:18.916-05:00  INFO 490506 --- [order-service] [pool-3-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-9ad30cf5-baa6-46be-9352-3e729a57e7c6 for 22.00
-2026-12-14T22:13:19.048-05:00  INFO 490506 --- [order-service] [pool-4-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-4c855a32-5d17-4f0a-8f22-15d0f8464f22 for 60.00
-2026-12-14T22:13:19.062-05:00  INFO 490506 --- [order-service] [pool-4-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-21b23a67-967f-4147-9348-f311ea977165 for 60.00
-2026-12-14T22:13:19.101-05:00  INFO 490506 --- [order-service] [pool-5-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-9a123de5-c8ac-4901-9eb8-9dd5c51d156b for 60.00
-2026-12-14T22:13:19.112-05:00  INFO 490506 --- [order-service] [pool-5-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-d8fc9f7a-2844-4591-bb5e-605a940eda86 for 60.00
-2026-12-14T22:13:19.152-05:00  INFO 490506 --- [order-service] [pool-6-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-6ac0d4d3-15dc-4d95-b97a-4601cfe5e55a for 60.00
-2026-12-14T22:13:19.160-05:00  INFO 490506 --- [order-service] [pool-6-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-085d6ced-4327-4eb5-ad89-fcaf7d43db61 for 60.00
-2026-12-14T22:13:19.195-05:00  INFO 490506 --- [order-service] [pool-7-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-53d954f7-1018-4064-ba6e-f1aa036ea8d9 for 60.00
-2026-12-14T22:13:19.201-05:00  INFO 490506 --- [order-service] [pool-7-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-5b7a0e7f-828a-49e6-9b76-c3148e010a5a for 60.00
-2026-12-14T22:13:19.239-05:00  INFO 490506 --- [order-service] [pool-8-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-0b52021a-87d5-4acd-97b6-196b5a9667ef for 60.00
-2026-12-14T22:13:19.246-05:00  INFO 490506 --- [order-service] [pool-8-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-6afed57c-d8d6-404c-9d95-529dd2d129bc for 60.00
-2026-12-14T22:13:19.286-05:00  INFO 490506 --- [order-service] [pool-9-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-c5e7505e-fffa-4cbe-b9fd-c0fa75eace90 for 60.00
-2026-12-14T22:13:19.295-05:00  INFO 490506 --- [order-service] [pool-9-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-106255d2-2a48-472a-ad96-5bd7e2e58ab8 for 60.00
-2026-12-14T22:13:19.326-05:00  INFO 490506 --- [order-service] [ool-10-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-a6ce15ea-d3f6-4b91-8e0d-18251e98fe17 for 60.00
-2026-12-14T22:13:19.332-05:00  INFO 490506 --- [order-service] [ool-10-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-3b8c9288-17a8-4efb-8305-e90472263343 for 60.00
-2026-12-14T22:13:19.372-05:00  INFO 490506 --- [order-service] [ool-11-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-87dd5d93-0a24-455f-905a-d407c54295d0 for 60.00
-2026-12-14T22:13:19.380-05:00  INFO 490506 --- [order-service] [ool-11-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-350de99b-94d6-4ff8-a79d-a25e4670f025 for 60.00
-2026-12-14T22:13:19.412-05:00  INFO 490506 --- [order-service] [ool-12-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-65f7bb4d-a5cd-4c12-8790-e4c0760d718f for 60.00
-2026-12-14T22:13:19.419-05:00  INFO 490506 --- [order-service] [ool-12-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-2a1f9587-7515-47f0-b1df-b6185b5aa689 for 60.00
-2026-12-14T22:13:19.451-05:00  INFO 490506 --- [order-service] [ool-13-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-02d6c911-03a5-4970-a6ef-07faec90480a for 60.00
-2026-12-14T22:13:19.456-05:00  INFO 490506 --- [order-service] [ool-13-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-50df8f18-b7f5-464a-a7d5-7e46797eeeba for 60.00
-2026-12-14T22:13:19.492-05:00  INFO 490506 --- [order-service] [ool-14-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-3188ad78-8472-4ee6-abc5-576b85428ac4 for 60.00
-2026-12-14T22:13:19.500-05:00  INFO 490506 --- [order-service] [ool-14-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-4541777c-09c7-4b34-bb02-67e170625366 for 60.00
-2026-12-14T22:13:19.530-05:00  INFO 490506 --- [order-service] [ool-15-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-939bfd3c-03c2-4d01-9f13-79439691295c for 60.00
-2026-12-14T22:13:19.538-05:00  INFO 490506 --- [order-service] [ool-15-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-239027e5-ed48-43b1-94d6-d337c1ef73a4 for 60.00
-2026-12-14T22:13:19.571-05:00  INFO 490506 --- [order-service] [ool-16-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-56bd89d2-075f-48a7-8410-043ca5202563 for 60.00
-2026-12-14T22:13:19.579-05:00  INFO 490506 --- [order-service] [ool-16-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-671c43cd-34af-4d89-a06f-7e1e69bcb7c1 for 60.00
-2026-12-14T22:13:19.617-05:00  INFO 490506 --- [order-service] [ool-17-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-6dbe04d8-3b24-426d-a8a5-b0051cbf1673 for 60.00
-2026-12-14T22:13:19.625-05:00  INFO 490506 --- [order-service] [ool-17-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-dcb71b97-07db-4610-8df7-cfd37c4e7bf4 for 60.00
-2026-12-14T22:13:19.658-05:00  INFO 490506 --- [order-service] [ool-18-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-95515eee-3326-48cd-a11f-2fc82a5bfcbc for 60.00
-2026-12-14T22:13:19.662-05:00  INFO 490506 --- [order-service] [ool-18-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-4f2e9583-bdee-40b7-b99c-4f7e9bd47c54 for 60.00
-2026-12-14T22:13:19.694-05:00  INFO 490506 --- [order-service] [ool-19-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-54b08fb1-d898-42cb-a7ec-4480efb2e5bc for 60.00
-2026-12-14T22:13:19.700-05:00  INFO 490506 --- [order-service] [ool-19-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-e4241980-4fca-46d9-b769-367c2c88fb70 for 60.00
-2026-12-14T22:13:19.731-05:00  INFO 490506 --- [order-service] [ool-20-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-c4ee2c4d-8c98-49cd-8a43-b2800cc8126d for 60.00
-2026-12-14T22:13:19.738-05:00  INFO 490506 --- [order-service] [ool-20-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-5c5da433-2b36-4e01-b1f0-43d19fa44872 for 60.00
-2026-12-14T22:13:19.774-05:00  INFO 490506 --- [order-service] [ool-21-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-d57023fa-994e-40fb-b217-ad3c458a108c for 60.00
-2026-12-14T22:13:19.781-05:00  INFO 490506 --- [order-service] [ool-21-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-3c95ece2-c3ee-4e6f-9eb6-92c704121576 for 60.00
-2026-12-14T22:13:19.813-05:00  INFO 490506 --- [order-service] [ool-22-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-9b609ddc-f980-4a74-9074-e3cdfc708b25 for 60.00
-2026-12-14T22:13:19.824-05:00  INFO 490506 --- [order-service] [ool-22-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-6b128d54-c71f-4731-b66e-c8846f45af55 for 60.00
-2026-12-14T22:13:19.858-05:00  INFO 490506 --- [order-service] [ool-23-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-e9e8d488-cad3-41bf-83ea-6e24f0d11c66 for 60.00
-2026-12-14T22:13:19.863-05:00  INFO 490506 --- [order-service] [ool-23-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-2634838d-61aa-48bc-afe0-7fc8c3f50d97 for 60.00
-2026-12-14T22:13:19.955-05:00  INFO 490506 --- [order-service] [           main] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-9a2be4ee-044f-4cc2-827c-de2bdbcd6044 for 45.00
-2026-12-14T22:13:20.020-05:00  INFO 490506 --- [order-service] [           main] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-9d005280-2373-4ccf-adca-c8da95feea09 for 90.00
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.515 s -- in com.campusloop.order.OrderApiMySqlTest
+2026-12-14T22:27:50.965-05:00  INFO 519044 --- [order-service] [           main] com.campusloop.order.OrderApiMySqlTest   : Starting OrderApiMySqlTest using Java 21.0.13.1 with PID 519044 (started by <user> in ~/project/cse5234/cse5234_final/services/order-service)
+2026-12-14T22:27:50.965-05:00  INFO 519044 --- [order-service] [           main] com.campusloop.order.OrderApiMySqlTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-14T22:27:51.400-05:00  INFO 519044 --- [order-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-14T22:27:51.401-05:00  INFO 519044 --- [order-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-14T22:27:51.401-05:00  INFO 519044 --- [order-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-14T22:27:51.406-05:00  INFO 519044 --- [order-service] [           main] com.campusloop.order.OrderApiMySqlTest   : Started OrderApiMySqlTest in 0.461 seconds (process running for 9.709)
+2026-12-14T22:27:51.413-05:00  INFO 519044 --- [order-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-14T22:27:51.528-05:00  INFO 519044 --- [order-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1dc37d4f
+2026-12-14T22:27:51.529-05:00  INFO 519044 --- [order-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-14T22:27:51.607-05:00  INFO 519044 --- [order-service] [pool-3-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-71eef624-6365-444a-9c89-e0e0c33ad565 for 22.00
+2026-12-14T22:27:51.733-05:00  INFO 519044 --- [order-service] [pool-4-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-fa23f521-fafd-41ce-bccd-d869b4d5307a for 60.00
+2026-12-14T22:27:51.742-05:00  INFO 519044 --- [order-service] [pool-4-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-9f1b5521-af74-43c3-8cd6-8b7e5fb28752 for 60.00
+2026-12-14T22:27:51.774-05:00  INFO 519044 --- [order-service] [pool-5-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-4056033a-eccf-4658-9d96-d74223b1d603 for 60.00
+2026-12-14T22:27:51.785-05:00  INFO 519044 --- [order-service] [pool-5-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-d867c05a-0490-4982-8f1f-53c9356eddd5 for 60.00
+2026-12-14T22:27:51.825-05:00  INFO 519044 --- [order-service] [pool-6-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-7dcc8c2e-3c6a-406c-ac3e-cf5c47ee8b6e for 60.00
+2026-12-14T22:27:51.835-05:00  INFO 519044 --- [order-service] [pool-6-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-9ac36d57-f4de-4fff-811f-f1c703da19d7 for 60.00
+2026-12-14T22:27:51.871-05:00  INFO 519044 --- [order-service] [pool-7-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-63b304e9-e346-42ae-af2e-faefebc0d997 for 60.00
+2026-12-14T22:27:51.876-05:00  INFO 519044 --- [order-service] [pool-7-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-36a0df17-bb52-44bc-878d-4a533d1e754b for 60.00
+2026-12-14T22:27:51.917-05:00  INFO 519044 --- [order-service] [pool-8-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-da304c4b-1062-4753-8c35-665d36822113 for 60.00
+2026-12-14T22:27:51.925-05:00  INFO 519044 --- [order-service] [pool-8-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-486013a9-1399-40dc-9307-9901eb474fb5 for 60.00
+2026-12-14T22:27:51.958-05:00  INFO 519044 --- [order-service] [pool-9-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-a3da2e65-4d6c-4be9-b990-a56f8fca4aa9 for 60.00
+2026-12-14T22:27:51.968-05:00  INFO 519044 --- [order-service] [pool-9-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-66732cf5-3d45-404c-be6e-e3a1872e0c92 for 60.00
+2026-12-14T22:27:52.003-05:00  INFO 519044 --- [order-service] [ool-10-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-01b0afea-f08b-409a-aee9-430bbe87a641 for 60.00
+2026-12-14T22:27:52.012-05:00  INFO 519044 --- [order-service] [ool-10-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-24a4706f-ccf4-41ff-a0c5-77b117d90078 for 60.00
+2026-12-14T22:27:52.046-05:00  INFO 519044 --- [order-service] [ool-11-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-a8dba03a-1d5c-4d58-89c6-cf4df7a14b40 for 60.00
+2026-12-14T22:27:52.050-05:00  INFO 519044 --- [order-service] [ool-11-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-15d5cb0d-8790-43eb-9221-d7e50169683d for 60.00
+2026-12-14T22:27:52.081-05:00  INFO 519044 --- [order-service] [ool-12-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-62b0944c-5a0c-4dd2-b632-45554d2476f2 for 60.00
+2026-12-14T22:27:52.088-05:00  INFO 519044 --- [order-service] [ool-12-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-926c68b2-c0e1-4ca4-9af2-990b8fa7f639 for 60.00
+2026-12-14T22:27:52.121-05:00  INFO 519044 --- [order-service] [ool-13-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-2fad0800-f22e-4027-ae9c-b780b0f25994 for 60.00
+2026-12-14T22:27:52.127-05:00  INFO 519044 --- [order-service] [ool-13-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-4f58f69d-1584-4932-8c35-68f3356179a6 for 60.00
+2026-12-14T22:27:52.155-05:00  INFO 519044 --- [order-service] [ool-14-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-91408cda-2364-4d5c-ae92-6899d6cb1ec2 for 60.00
+2026-12-14T22:27:52.163-05:00  INFO 519044 --- [order-service] [ool-14-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-07f28c4a-ed16-4c28-833e-e23cef6fc97d for 60.00
+2026-12-14T22:27:52.195-05:00  INFO 519044 --- [order-service] [ool-15-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-96b786ff-b93a-4d77-9f09-8f5cab9630d9 for 60.00
+2026-12-14T22:27:52.201-05:00  INFO 519044 --- [order-service] [ool-15-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-b6b83acd-cd15-4081-8968-e79704f8b14e for 60.00
+2026-12-14T22:27:52.231-05:00  INFO 519044 --- [order-service] [ool-16-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-a2d095ec-7d4a-4eae-974b-2dd23d75a9cb for 60.00
+2026-12-14T22:27:52.235-05:00  INFO 519044 --- [order-service] [ool-16-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-42971847-b9be-4c31-b72e-a700df31c752 for 60.00
+2026-12-14T22:27:52.264-05:00  INFO 519044 --- [order-service] [ool-17-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-ef484aa4-4cbb-4778-8685-e7d3aa4f8bd4 for 60.00
+2026-12-14T22:27:52.269-05:00  INFO 519044 --- [order-service] [ool-17-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-68186fd0-7fb6-42dc-a919-be7a706face7 for 60.00
+2026-12-14T22:27:52.302-05:00  INFO 519044 --- [order-service] [ool-18-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-1dbefd96-d0ae-44d0-96c7-9bd3bb0a6566 for 60.00
+2026-12-14T22:27:52.311-05:00  INFO 519044 --- [order-service] [ool-18-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-b9a116b6-9fe2-4ac9-9a9b-ca84b3245455 for 60.00
+2026-12-14T22:27:52.339-05:00  INFO 519044 --- [order-service] [ool-19-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-7f4c3140-4565-42d9-8518-becaaf2b873a for 60.00
+2026-12-14T22:27:52.346-05:00  INFO 519044 --- [order-service] [ool-19-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-e0f3ef2b-5d4e-4bd8-b36c-11810b936917 for 60.00
+2026-12-14T22:27:52.380-05:00  INFO 519044 --- [order-service] [ool-20-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-d1aebc52-6d3f-48a3-801b-9ab242f4a53e for 60.00
+2026-12-14T22:27:52.389-05:00  INFO 519044 --- [order-service] [ool-20-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-064ad3df-f777-4e86-95aa-c38249d9d04f for 60.00
+2026-12-14T22:27:52.420-05:00  INFO 519044 --- [order-service] [ool-21-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-7a7e43b7-13d6-48ee-841c-f36f8437caa8 for 60.00
+2026-12-14T22:27:52.426-05:00  INFO 519044 --- [order-service] [ool-21-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-d5afbf33-f73f-4b59-8d01-89c59db581c8 for 60.00
+2026-12-14T22:27:52.454-05:00  INFO 519044 --- [order-service] [ool-22-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-7bac62b3-16b8-4eb2-983b-4d70c91ff1b2 for 60.00
+2026-12-14T22:27:52.461-05:00  INFO 519044 --- [order-service] [ool-22-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-c9311119-3bf4-47ac-879b-3290cba3f666 for 60.00
+2026-12-14T22:27:52.494-05:00  INFO 519044 --- [order-service] [ool-23-thread-1] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-ff7bd5fd-009b-4cb5-9221-599c0497cd5b for 60.00
+2026-12-14T22:27:52.499-05:00  INFO 519044 --- [order-service] [ool-23-thread-2] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-3ef0928d-2d10-42b0-9ebc-bd89c8667c97 for 60.00
+2026-12-14T22:27:52.663-05:00  INFO 519044 --- [order-service] [           main] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-5806a968-a6ae-48e4-a452-9ca2aaa92d34 for 45.00
+2026-12-14T22:27:52.729-05:00  INFO 519044 --- [order-service] [           main] c.c.order.payment.MockPaymentGateway     : Mock payment approved: PAY-50ed49b2-0358-4651-8015-6807374d194f for 90.00
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.614 s -- in com.campusloop.order.OrderApiMySqlTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -401,6 +401,6 @@ com.campusloop.order.inventory.InventoryUnavailableException: down
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  12.062 s
-[INFO] Finished at: 2026-12-14T22:13:20-05:00
+[INFO] Total time:  11.980 s
+[INFO] Finished at: 2026-12-14T22:27:52-05:00
 [INFO] ------------------------------------------------------------------------

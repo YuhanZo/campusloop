@@ -1,6 +1,6 @@
 # Test results
 
-Run: 2026-12-15 03:13 UTC by `scripts/run-tests.sh`. Full logs: `<suite>.log` in this folder.
+Run: 2026-12-15 03:27 UTC by `scripts/run-tests.sh`. Full logs: `<suite>.log` in this folder.
 
 | Suite | Result | Summary |
 |---|---|---|
@@ -11,8 +11,8 @@ Run: 2026-12-15 03:13 UTC by `scripts/run-tests.sh`. Full logs: `<suite>.log` in
 Environment:
 
 ```
-openjdk version "25.0.5.1" 2026-11-17
 Apache Maven 3.9.11 (Red Hat 3.9.11-11)
+Java version: 21.0.13.1, vendor: Eclipse Adoptium
 node v22.23.4
 podman version 5.8.9
 ```

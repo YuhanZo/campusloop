@@ -19,6 +19,13 @@ fi
 failed=0
 declare -a rows
 
+# Logs are committed as evidence: replace the home directory and user name (personal data) with
+# placeholders. Portable (no sed -i), so it also works with BSD sed on macOS.
+redact() {
+  local file=$1
+  sed -e "s#${HOME}#~#g" -e "s#started by ${USER:-$(id -un)} #started by <user> #g" "$file" > "$file.tmp" && mv "$file.tmp" "$file"
+}
+
 # run <name> <dir> <command...>: runs a suite, keeps its full log and its pass/fail line.
 run() {
   local name=$1 dir=$2; shift 2
@@ -27,6 +34,7 @@ run() {
   : > "$OUT/$name.log" 2>/dev/null || { echo "error: cannot write $OUT/$name.log" >&2; exit 2; }
   (cd "$ROOT/$dir" && "$@") > "$OUT/$name.log" 2>&1
   local status=$?
+  redact "$OUT/$name.log"
   local result
   if [ "$name" = frontend ]; then
     result=$(grep -E '^\s+Tests\s' "$OUT/$name.log" | tail -1 | sed -E 's/\x1b\[[0-9;]*m//g; s/^\s+//')
@@ -54,8 +62,9 @@ run frontend frontend sh -c 'npm ci --no-audit --no-fund && npm test -- --report
   echo "Environment:"
   echo
   echo '```'
-  java -version 2>&1 | head -1
+  # The JDK that ran the service tests is Maven's (JAVA_HOME), not necessarily the java on the PATH.
   mvn -v 2>/dev/null | head -1
+  mvn -v 2>/dev/null | grep 'Java version' | sed 's/, runtime.*//' 
   echo "node $(node -v)"
   (docker --version 2>/dev/null || podman --version 2>/dev/null)
   echo '```'

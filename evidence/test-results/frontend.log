@@ -1,15 +1,23 @@
 
-added 52 packages in 948ms
+added 52 packages in 857ms
 
 > campusloop-storefront@1.0.0 test
 > vitest run --reporter=verbose
 
 
- RUN  v5.1.2 /home/bellazhou/project/cse5234/cse5234_final/frontend
+ RUN  v5.1.2 ~/project/cse5234/cse5234_final/frontend
 
- ✓ src/utils/sampleData.test.ts > sample data > passes every checkout rule, so the demo buttons always lead to a valid order 3ms
- ✓ src/utils/validation.test.ts > validateCustomer > accepts a valid customer 3ms
- ✓ src/utils/validation.test.ts > validateCustomer > requires both fields and a plausible email 0ms
+ ✓ src/utils/stock.test.ts > stockLabel > describes stock the way a second-hand shop should 2ms
+ ✓ src/utils/stock.test.ts > formatCardNumber > groups digits in fours and drops other characters 1ms
+ ✓ src/utils/cart.test.ts > cart quantities > caps the maximum at stock and at the 99-unit API limit 2ms
+ ✓ src/utils/cart.test.ts > cart quantities > clamps requested quantities into [1, max] 0ms
+ ✓ src/utils/cart.test.ts > cart quantities > merges repeated adds into one line without exceeding stock 1ms
+ ✓ src/utils/cart.test.ts > cart quantities > does not add a sold-out item 0ms
+ ✓ src/utils/cart.test.ts > summarizeCart > totals in cents so 0.1 + 0.2 style errors cannot appear 0ms
+ ✓ src/utils/cart.test.ts > summarizeCart > reports lines whose item is no longer listed 0ms
+ ✓ src/utils/cart.test.ts > cartProblems > finds unlisted items and lines above current stock 1ms
+ ✓ src/utils/validation.test.ts > validateCustomer > accepts a valid customer 2ms
+ ✓ src/utils/validation.test.ts > validateCustomer > requires both fields and a plausible email 1ms
  ✓ src/utils/validation.test.ts > validateCustomer > enforces the database column lengths 0ms
  ✓ src/utils/validation.test.ts > validateShipping > accepts ZIP and ZIP+4 with an optional second line 1ms
  ✓ src/utils/validation.test.ts > validateShipping > rejects a short ZIP, an unknown state and a long city 0ms
@@ -17,24 +25,16 @@ added 52 packages in 948ms
  ✓ src/utils/validation.test.ts > validatePayment > rejects an expired card, a short number and a bad CVV 0ms
  ✓ src/utils/validation.test.ts > validatePayment > rejects a month that does not exist 0ms
  ✓ src/utils/validation.test.ts > isExpired > compares year and month 0ms
- ✓ src/utils/stock.test.ts > stockLabel > describes stock the way a second-hand shop should 2ms
- ✓ src/utils/stock.test.ts > formatCardNumber > groups digits in fours and drops other characters 1ms
- ✓ src/utils/cart.test.ts > cart quantities > caps the maximum at stock and at the 99-unit API limit 3ms
- ✓ src/utils/cart.test.ts > cart quantities > clamps requested quantities into [1, max] 1ms
- ✓ src/utils/cart.test.ts > cart quantities > merges repeated adds into one line without exceeding stock 1ms
- ✓ src/utils/cart.test.ts > cart quantities > does not add a sold-out item 0ms
- ✓ src/utils/cart.test.ts > summarizeCart > totals in cents so 0.1 + 0.2 style errors cannot appear 1ms
- ✓ src/utils/cart.test.ts > summarizeCart > reports lines whose item is no longer listed 0ms
- ✓ src/utils/cart.test.ts > cartProblems > finds unlisted items and lines above current stock 1ms
- ✓ src/api/orders.test.ts > toRequestBody > sends card digits only, trims fields and sends a blank second line as null 3ms
- ✓ src/api/orders.test.ts > toOrderResult > maps 400 field errors 0ms
+ ✓ src/utils/sampleData.test.ts > sample data > passes every checkout rule, so the demo buttons always lead to a valid order 9ms
+ ✓ src/api/orders.test.ts > toRequestBody > sends card digits only, trims fields and sends a blank second line as null 4ms
+ ✓ src/api/orders.test.ts > toOrderResult > maps 400 field errors 1ms
  ✓ src/api/orders.test.ts > toOrderResult > maps 409 shortages 0ms
- ✓ src/api/orders.test.ts > toOrderResult > maps a missing item, a network failure and a gateway error 1ms
- ✓ src/api/orders.test.ts > placeOrder > posts JSON to /api/orders and returns the confirmation 48ms
+ ✓ src/api/orders.test.ts > toOrderResult > maps a missing item, a network failure and a gateway error 0ms
+ ✓ src/api/orders.test.ts > placeOrder > posts JSON to /api/orders and returns the confirmation 50ms
  ✓ src/api/orders.test.ts > placeOrder > never throws for a network error 1ms
 
  Test Files  5 passed (5)
       Tests  25 passed (25)
-   Start at  22:13:21
-   Duration  331ms (transform 57%, import 19%, tests 19%, worker 5%)
+   Start at  22:27:54
+   Duration  326ms (transform 61%, import 18%, tests 18%, worker 3%)
 

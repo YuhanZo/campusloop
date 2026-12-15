@@ -41,7 +41,7 @@ Status: ☐ to do · ◐ in progress · ☑ done. One task at a time; each ends 
 |---|---|---|---|
 | T6.1 | `scripts/run-tests.sh`: all unit tests and the MySQL (Testcontainers) tests, output to `evidence/test-results/` | AC-24, AC-19b, AC-20b | ☑ |
 | T6.2 | `scripts/verify-integration.sh`: success and insufficient-stock scenarios with database state; 400 and 404 requests leave no rows; concurrent orders for the last unit | AC-13, AC-14, AC-18–20, AC-25 | ☑ |
-| T6.3 | Code review, including a secrets check of the repository; record findings, fixes and re-checks in `docs/review-findings.md` | NFR-06, AC-26 | ☐ |
+| T6.3 | Code review, including a secrets check of the repository; record findings, fixes and re-checks in `docs/review-findings.md` | NFR-06, AC-26 | ☑ |
 | T6.4 | Manual checks with screenshots | AC-01–08, AC-22 | ☐ |
 | T6.5 | `docs/traceability-matrix.md`: requirement → code → test → result | FR-all | ☐ |
 | T6.6 | Clean-environment run following the README | AC-23 | ☐ |

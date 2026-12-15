@@ -115,7 +115,7 @@ I used **spec-driven development** with Claude Code, in phases (`docs/plan.md`):
 
 Working rules (`CLAUDE.md`): one task at a time; plan first and wait for approval; commit in logical units only after I review; meet every exam requirement without adding features beyond it.
 
-**Independent review.** After each task I ran a second Claude Code session as a reviewer (`AGENTS.md`: report findings only, never change code). I checked each finding against the code before deciding what to do.
+**Independent review.** After each task I asked **Codex** to review the uncommitted changes (`AGENTS.md`: report findings only, never change code). I checked each finding against the code before deciding what to do.
 
 **Evidence over claims.** Every behaviour that matters has a test or a recorded check. Mutation testing (deliberately breaking code to see a test fail) confirmed that the important tests really detect the bugs they target.
 
@@ -155,7 +155,7 @@ Each requirement in `specs/requirements.md` with where it is implemented and how
 | NFR-05 | Integration: success and insufficient stock, with database state | `scripts/verify-integration.sh` | `evidence/db-state/` | Met |
 | NFR-06 | Review or test-driven corrections documented | — | `docs/review-findings.md` (40 findings) | Met |
 | NFR-07 | Synthetic data only; no secrets | Sample data, test card, `.gitignore` | gitleaks (no leaks) | Met |
-| NFR-08 | Chronological prompt log | `prompt-log/` | — | **Pending** |
+| NFR-08 | Chronological prompt log | `prompt-log/prompt-log.md` | All 138 Claude Code prompts accounted for (checked by script); Codex prompts given as representative summaries | Met |
 | NFR-09 | AI disclosure; cite resources and reused code | Section 9 | — | Met |
 
 *Table 5. Requirements and evidence. Screenshots are in `evidence/screenshots/`; DB evidence is in `evidence/db-state/`.*
@@ -208,18 +208,18 @@ Beyond the scripts, I also ran the full order, stock-conflict and delisted-item 
 - **Specs before code paid off.** Eight design gaps (an untestable rollback, a deadlock risk, unbounded inputs) were fixed on paper before any code existed, when they were cheapest to fix.
 - **Correct concurrency needs evidence.** The difficult part was not the happy path but two buyers racing for the last unit. A conditional update, a fixed lock order and a transaction gave the guarantee; tests against a real MySQL, plus mutation testing, proved it.
 - **The platform hides surprises.** Several defects came from behaviour I did not expect: MySQL's accent-insensitive comparison, Jackson's number coercion, nginx resolving DNS only at startup, and Chrome's `scrollTo` returning a Promise. Testing against the real engines (MySQL, Chrome, nginx), not mocks alone, is what found them.
-- **AI speeds up the work, but every claim needs checking.** Claude Code produced specs, code and tests quickly, and a second reviewer session found 25 issues the first pass missed. AI output can sound confident and still be wrong, though: one claim that the tests ran on JDK 25 was made before it was checked, and I corrected it once the logs showed JDK 21 (finding S-39). Keeping every plan and commit behind my review, and backing each claim with a test or a recorded check, kept the result trustworthy.
+- **AI speeds up the work, but every claim needs checking.** Claude Code produced specs, code and tests quickly, and a second tool, Codex, reviewing the uncommitted changes, found 25 issues the first pass missed. AI output can sound confident and still be wrong, though: one claim that the tests ran on JDK 25 was made before it was checked, and I corrected it once the logs showed JDK 21 (finding S-39). Keeping every plan and commit behind my review, and backing each claim with a test or a recorded check, kept the result trustworthy.
 - **Next steps.** A persisted cart, student sign-in with verification, seller listing creation, a CI pipeline, and on AWS a database per service with a saga.
 
 ## 9. AI use, reused code and sources
 
 ### 9.1 AI tools
 
-- **Tool:** Claude Code (Anthropic) in the terminal, model Claude Opus 5.5.
+- **Tools:** Claude Code (Anthropic) in the terminal, model Claude Opus 5.5, as the development assistant; OpenAI Codex as the independent reviewer.
 - **What it did:** drafted the plan, specs, code, tests, scripts, diagrams and documentation; ran builds, tests, browser checks and database queries; and, as sub-agents, sourced the licensed product photos and researched the visual style.
-- **Independent review:** a separate Claude Code session in a reviewer role (`AGENTS.md`) reviewed each task; it reported findings only and changed no code.
+- **Independent review:** Codex, in a reviewer role (`AGENTS.md`), reviewed the uncommitted changes after each task; it reported findings only and changed no code.
 - **My role:** I chose the option, the business idea, the name, the scope and the visual direction; approved every plan before work started; ran the reviewer and decided how to handle each finding; reviewed every change before it was committed; and checked the running application myself.
-- **Prompt log:** `prompt-log/`.
+- **Prompt log:** `prompt-log/prompt-log.md`: every prompt in order (in English translation), with its task and output.
 
 ### 9.2 Reused code
 

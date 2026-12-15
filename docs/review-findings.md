@@ -5,7 +5,7 @@ Every defect found by review or testing during development, what was done about 
 ## How the work was reviewed
 
 - **Specs before code.** Requirements, acceptance criteria, API, data model and architecture (`specs/`) were written and reviewed before any implementation.
-- **Independent reviewer.** After each task the author ran a second Claude Code session in a reviewer role (`AGENTS.md`: report findings, never change code). Its findings were reproduced or confirmed by the author before anything was changed. Source **R** below.
+- **Independent reviewer.** After each task the author asked Codex to review the uncommitted changes, in a reviewer role (`AGENTS.md`: report findings, never change code). Its findings were reproduced or confirmed by the author before anything was changed. Source **R** below.
 - **Self-checks** by the author (with Claude Code). Source **S** below.
   - *Mutation testing:* deliberately breaking a behaviour to confirm that a test fails, then restoring the code from git.
   - *Browser runs:* the real stack in headless Chrome: full order, stock conflict, delisted item, desktop and mobile layouts.

@@ -79,6 +79,7 @@ Run on 2026-12-15 over the full history (29 commits):
 - The local database passwords from `.env` appear nowhere in the history.
 - The instructor's `requirements/` folder has never been committed.
 - Test logs are redacted when written: the home path and user name are replaced (S-40).
+- No hardcoded item or order data (AC-22): searching the frontend and service source (tests excluded) for item IDs, names and prices finds only one code comment.
 - All people, orders and card numbers in seed data, tests and evidence are synthetic; the only card number used is the standard test number `4111 1111 1111 1111` (and `4111222233334444` in tests).
 
 ## Own decisions

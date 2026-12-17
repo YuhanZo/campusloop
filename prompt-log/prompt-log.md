@@ -57,22 +57,22 @@ I used spec-driven development with Claude Code, keeping every decision and ever
 | 22 | 12-14 19:15 | Claude Code | What is the exact exam wording about stating which code is reused from Lab 5–8, who the original authors are and what changed? | Requirements | Quoted "cite external resources and reused code" and explained which parts were my own suggestion. |
 | 23 | 12-14 19:18 | Claude Code | Write CLAUDE.md in the most concise English: (1) one task at a time; (2) make a plan before doing anything; (3) report what each commit contains and commit in logical units; (4) follow every instructor requirement without missing any, but do not add new interpretations. | Working rules | `CLAUDE.md`. |
 | 24 | 12-14 19:20 | Claude Code | You can push too. Should we create a repository first? | Setup | Plan for the GitHub repository. |
-| 25–26 | 12-14 19:22 | Claude Code | git@github.com:YuhanZo/campusloop.git. Start; keep the wording concise. | Setup | Repository connected; first commit `2b6bc44`. |
+| 25–26 | 12-14 19:22 | Claude Code | git@github.com:YuhanZo/campusloop.git. Start; keep the wording concise. | Setup | Repository connected; first commit `e1dc5fa`. |
 | 27–32 | 12-14 19:23–19:31 | Claude Code | Housekeeping of the separate Lab group repository, not part of this final: why there were 53 uncommitted changes (#27); remove the empty parent repository and commit the Lab work by category (#28); never commit the presentation folder (#29); push (#30); what was pushed (#31); do not push to the group repository, undo it (#32). | Housekeeping | Parent repository removed; Lab 11 file committed on a branch; the push was undone at the user's request. |
-| 33 | 12-14 19:33 | Claude Code | The requirements folder outside the project is not tracked, right? Should we move it into the project but put it in .gitignore? | Setup | Moved and git-ignored; rules point to it. Approved by #34 → `d3b2f0a`. |
+| 33 | 12-14 19:33 | Claude Code | The requirements folder outside the project is not tracked, right? Should we move it into the project but put it in .gitignore? | Setup | Moved and git-ignored; rules point to it. Approved by #34 → `f668c1e`. |
 | 35 | 12-14 19:36 | Claude Code | Make one overall master plan, and then we will break it into smaller plans. The goal is full marks on the final. | Planning | Master plan P0–P8 with deliverables, rubric mapping and completion criteria. |
-| 36 | 12-14 19:42 | Claude Code | Are you sure we don't need AWS? I saw that the requirements mention microservices. | Requirements | Quoted the exam: microservices are required, AWS is not; local run plus a documented mapping. Confirmed by #37 → `docs/plan.md`, `cfc88b9`. |
+| 36 | 12-14 19:42 | Claude Code | Are you sure we don't need AWS? I saw that the requirements mention microservices. | Requirements | Quoted the exam: microservices are required, AWS is not; local run plus a documented mapping. Confirmed by #37 → `docs/plan.md`, `dcef03c`. |
 
 ## 3. Specifications (P1)
 
 | # | Time (UTC) | Tool | Prompt | Task | Output |
 |---|---|---|---|---|---|
-| 38 | 12-14 20:05 | Claude Code | Write all of P1 in one go. Keep the language concise but precise. | Specs | Requirements, acceptance criteria, data model, API, architecture, tasks: `da355cd`. |
+| 38 | 12-14 20:05 | Claude Code | Write all of P1 in one go. Keep the language concise but precise. | Specs | Requirements, acceptance criteria, data model, API, architecture, tasks: `94759e2`. |
 | 39 | 12-14 20:08 | Claude Code | Why are there no uncommitted changes? | Process | Explained that each step had been committed. |
 | 40 | 12-14 20:09 | Claude Code | No. You must always wait for my review before committing. Add this to CLAUDE.md. | Working rules | Rule 3 updated (committed with #44). |
 | 41 | 12-14 20:10 | Claude Code | Then tell me exactly what you changed in your latest changes, and I will review them. | Review | List of the changed files and the design choices to check. |
-| 42 | 12-14 21:19 | Claude Code | Pasted Codex review of the specs (5 findings). | Spec review | All five verified (R-01–R-05); plan to fix. #43 "Modify" → fixes; #44 "AGENTS.md is fine; commit as usual" → `bb27965`, `8b92599`. |
-| 45 | 12-14 21:23 | Claude Code | Pasted Codex review of the specs (3 findings). | Spec review | Verified (R-06–R-08); fixed after #46; #47 "Commit; one-sentence summary" → `b3a454f`. |
+| 42 | 12-14 21:19 | Claude Code | Pasted Codex review of the specs (5 findings). | Spec review | All five verified (R-01–R-05); plan to fix. #43 "Modify" → fixes; #44 "AGENTS.md is fine; commit as usual" → `6ca935a`, `97a6bd7`. |
+| 45 | 12-14 21:23 | Claude Code | Pasted Codex review of the specs (3 findings). | Spec review | Verified (R-06–R-08); fixed after #46; #47 "Commit; one-sentence summary" → `6ce52d8`. |
 
 ## 4. Data tier (P2)
 
@@ -81,7 +81,7 @@ I used spec-driven development with Claude Code, keeping every decision and ever
 | 48–51 | 12-14 21:37 | Claude Code | What is Compose? Is it Docker? How is it related to Docker? The instructor didn't specify what to use, right? | Learning | Compose, Docker and Podman explained; the exam does not prescribe tools. |
 | 52 | 12-14 21:37 | Claude Code | Do you need me to install Compose? How? | Setup | Install instructions (needs the user's password). |
 | 53 | 12-14 21:57 | Claude Code | The installation is done. | Data tier | Verified; P2 plan. #54 "Start" → schema, seed and compose, verified on MySQL. |
-| 55 | 12-14 22:14 | Claude Code | Pasted Codex review of P2 (2 findings). | Data review | Verified (R-09, R-10); fixed after #56; #57 "OK to commit; one-sentence summary" → `17fa38d`–`5b8002e`. |
+| 55 | 12-14 22:14 | Claude Code | Pasted Codex review of P2 (2 findings). | Data review | Verified (R-09, R-10); fixed after #56; #57 "OK to commit; one-sentence summary" → `b9bfc92`–`889765c`. |
 | 58 | 12-14 22:30 | Claude Code | Summarize the progress in two sentences. | Status | Summary. |
 | 59 | 12-14 22:31 | Claude Code | Is this based on our original CSE 5234 project? | Reuse | Which Lab files the specs and schema drew on, and what was rewritten. |
 
@@ -90,17 +90,17 @@ I used spec-driven development with Claude Code, keeping every decision and ever
 | # | Time (UTC) | Tool | Prompt | Task | Output |
 |---|---|---|---|---|---|
 | 60 | 12-14 22:31 | Claude Code | OK, continue. | Planning | P3 plan. #61 "Start" → inventory service, run against MySQL. #62 "One-sentence summary". |
-| 63 | 12-14 22:36 | Claude Code | Pasted Codex review of the inventory service (1 finding). | Service review | Verified (R-11); fixed after #64; #65 "Commit; continue" → `1718448`, `cf61c5c`. |
+| 63 | 12-14 22:36 | Claude Code | Pasted Codex review of the inventory service (1 finding). | Service review | Verified (R-11); fixed after #64; #65 "Commit; continue" → `dc412cb`, `0cc58b3`. |
 | 66 | 12-14 22:48 | Claude Code | Pasted Codex finding: test coverage gap for unknown paths and the 500 error body. | Test review | Verified (R-12); fixed after #67. |
-| 68 | 12-14 22:53 | Claude Code | Check it. | Self-review | Mutation testing found a weak assertion (S-13); fixed after #69; #70 "OK to commit; two-sentence summary" → `7d5be24`. |
+| 68 | 12-14 22:53 | Claude Code | Check it. | Self-review | Mutation testing found a weak assertion (S-13); fixed after #69; #70 "OK to commit; two-sentence summary" → `f89a51e`. |
 | 71 | 12-14 22:58 | Claude Code | Continue. | Order service | Order service ported and run end to end. |
 | 72 | 12-14 23:20 | Claude Code | At this point, can we verify it in the browser or not? | Status | Not yet (no gateway or UI); what can be checked now. |
 | 73 | 12-14 23:22 | Claude Code | Pasted Codex finding: a decimal quantity is truncated and the order still goes through. | Service review | Reproduced (R-14); fixed after #74. |
-| 75 | 12-14 23:30 | Claude Code | Pasted Codex finding: one item can become two order lines because of accent-insensitive matching. | Service review | Reproduced (R-15); two-layer fix after #76; #77 "OK to commit; two-sentence summary" → `f260f8d`, `37394af`. |
+| 75 | 12-14 23:30 | Claude Code | Pasted Codex finding: one item can become two order lines because of accent-insensitive matching. | Service review | Reproduced (R-15); two-layer fix after #76; #77 "OK to commit; two-sentence summary" → `4cdd7db`, `35fd08b`. |
 | 78 | 12-14 23:36 | Claude Code | next | Order tests | 40 order-service tests, mutation-checked. |
 | 79 | 12-14 23:47 | Claude Code | Pasted Codex review of the order tests (2 findings). | Test review | Verified (R-19, R-20); fixed after #80. #81: the same review pasted again; already fixed. |
-| 82 | 12-15 01:01 | Claude Code | Summarize the progress in two sentences. | Status | Summary. #83 "next" → tests committed `8d91035`, Dockerfiles written. |
-| 84 | 12-15 01:07 | Claude Code | What does "next" mean? | Process | Clarified how "next" had been read and offered to undo the commit; from then on, asked before treating "next" as approval. #85 "Commit, then continue" → `ecc1716`. |
+| 82 | 12-15 01:01 | Claude Code | Summarize the progress in two sentences. | Status | Summary. #83 "next" → tests committed `1bbd799`, Dockerfiles written. |
+| 84 | 12-15 01:07 | Claude Code | What does "next" mean? | Process | Clarified how "next" had been read and offered to undo the commit; from then on, asked before treating "next" as approval. #85 "Commit, then continue" → `f9fe807`. |
 
 ## 6. Gateway and compose (P4)
 
@@ -110,10 +110,10 @@ I used spec-driven development with Claude Code, keeping every decision and ever
 | 87 | 12-15 01:14 | Claude Code | Pasted Codex finding: /api without a trailing slash returns the HTML page. | Gateway review | Verified (R-21); fixed after #88; found S-22 as well. |
 | 89 | 12-15 01:19 | Claude Code | Pasted Codex finding: the inventory route also matches /api/inventory/items-extra. | Gateway review | Verified (R-23); fixed after #90; found S-24 (stale service IPs). Fix approved by #91. |
 | 92 | 12-15 01:30 | Claude Code | OK. After the changes, what comes next? | Planning | P5 preview and the decisions needed (product images, visual style). |
-| 93 | 12-15 01:35 | Claude Code | Reviewed; OK to commit. For products and style, set up sub-agents to research online: find suitable images for the products and store them in an img/-style folder; for the style, research otome games such as Light and Night, then analyze and summarize the results. | Research | Commits `a50f7e2`, `73d77ea`; two sub-agents launched (Appendix A). |
+| 93 | 12-15 01:35 | Claude Code | Reviewed; OK to commit. For products and style, set up sub-agents to research online: find suitable images for the products and store them in an img/-style folder; for the style, research otome games such as Light and Night, then analyze and summarize the results. | Research | Commits `0d37615`, `826da4a`; two sub-agents launched (Appendix A). |
 | 94 | 12-15 01:42 | Claude Code | OK, go with the recommendation. | Style | "Dawn & Dusk" chosen. |
 | 95–96 | 12-15 01:50 | Claude Code | Do we need 20? How many are required? | Requirements | At least 5; keep 20 for category coverage and stock cases. |
-| 97 | 12-15 01:54 | Claude Code | (1) Go with the recommendation; (2) OK. | Data | Six listings renamed to match their photos; brand marks accepted: `4356b13`, `58ba647`, `1c3a45c`. |
+| 97 | 12-15 01:54 | Claude Code | (1) Go with the recommendation; (2) OK. | Data | Six listings renamed to match their photos; brand marks accepted: `9f01740`, `2631030`, `33095c0`. |
 
 ## 7. Storefront (P5)
 
@@ -123,7 +123,7 @@ I used spec-driven development with Claude Code, keeping every decision and ever
 | 99 | 12-15 02:21 | Claude Code | Can we verify it in the browser? | Verification | Steps to try the site at localhost:8080, including the stock-conflict case. |
 | 100 | 12-15 02:25 | Claude Code | Pasted Codex review of the storefront (2 findings). | UI review | Verified (R-32, R-33); fixed after #101. |
 | 102 | 12-15 02:34 | Claude Code | Pasted Codex finding: the shortage alert can hide other blocking problems. | UI review | Verified (R-34); fixed after #103. |
-| 104 | 12-15 02:54 | Claude Code | Pasted Codex finding: removing a delisted item clears the other shortage alert. | UI review | Verified (R-35); fixed after #105; #106 "Commit; two-sentence summary" → `c1d3ce3`, `f6ee9df`, `b7fd700`. |
+| 104 | 12-15 02:54 | Claude Code | Pasted Codex finding: removing a delisted item clears the other shortage alert. | UI review | Verified (R-35); fixed after #105; #106 "Commit; two-sentence summary" → `48f7fa2`, `94dcfef`, `3326892`. |
 
 ## 8. Verification and documentation (P6–P7)
 
@@ -132,13 +132,13 @@ I used spec-driven development with Claude Code, keeping every decision and ever
 | 108–109 | 12-15 03:01 | Claude Code | (1) Credit the reviewer as Claude Code [later corrected to Codex in #130]; (2) don't add the screenshot script to the repository; (3) OK [to reset the demo data]; (4) leave the prompt log for now. | Decisions | P6 decisions recorded. #107 "next" had led to the P6 plan. |
 | 110 | 12-15 03:04 | Claude Code | Pasted Codex finding: a failed npm install can still be reported as PASS. | Script review | Reproduced with stand-in commands (R-36); fixed after #111–#112. |
 | 113–114 | 12-15 03:07 | Claude Code | Pasted Codex finding: a failed summary write still exits 0. | Script review | Reproduced (R-37); fixed after #115. |
-| 116 | 12-15 03:11 | Claude Code | Pasted Codex finding: an unwritable log exits 1 instead of 2. | Script review | Reproduced (R-38); fixed after #117. #118 "next" (asked to confirm); #119 "Commit, then start" → `4b042e5`; integration script. #120 "Commit; continue" → `7683c73`; review record and secrets scan. |
-| 121 | 12-15 03:27 | Claude Code | (1) Fix it; (2) go with the recommendation. | Evidence | S-39 fixed (summary shows Maven's JDK); logs redacted (S-40). #122 "Commit; continue" → `1ac7330`, `2f20e67`; screenshots. |
-| 123 | 12-15 03:36 | Claude Code | Commit. Is 6.5 [the traceability matrix] an instructor requirement? | Requirements | `2b363ed`; not by name, but it serves "evidence that the solution addresses them" and "traceability"; proposed putting it in the report. |
+| 116 | 12-15 03:11 | Claude Code | Pasted Codex finding: an unwritable log exits 1 instead of 2. | Script review | Reproduced (R-38); fixed after #117. #118 "next" (asked to confirm); #119 "Commit, then start" → `89cb947`; integration script. #120 "Commit; continue" → `de083e2`; review record and secrets scan. |
+| 121 | 12-15 03:27 | Claude Code | (1) Fix it; (2) go with the recommendation. | Evidence | S-39 fixed (summary shows Maven's JDK); logs redacted (S-40). #122 "Commit; continue" → `e0c7db4`, `f18dda1`; screenshots. |
+| 123 | 12-15 03:36 | Claude Code | Commit. Is 6.5 [the traceability matrix] an instructor requirement? | Requirements | `56df7b8`; not by name, but it serves "evidence that the solution addresses them" and "traceability"; proposed putting it in the report. |
 | 124 | 12-15 03:37 | Claude Code | A section in the report. What is "the report"? | Requirements | The written report required by the exam and its planned sections. |
 | 125 | 12-15 03:38 | Claude Code | Weren't you talking about P5? | Status | Progress table P0–P8. #126–#127 "OK" (#126 was a typo) → P7 plan. |
 | 128 | 12-15 03:39 | Claude Code | Start, and tell me only when everything is done. | Documentation | README, clean-environment run, four diagrams, report and PDF. |
-| 129 | 12-15 03:49 | Claude Code | Commit by category, then design the prompt log. The basic idea: I first describe the requirements, then have you draw the structure, then list a plan, then execute one task at a time. Think about how much we should write, and double-check whether the instructor has more specific requirements for this. | Prompt log | `5baf62e`, `7b5857c`, `8dfdfee`; exam wording on the prompt log quoted (all prompts, actual text, required fields). |
+| 129 | 12-15 03:49 | Claude Code | Commit by category, then design the prompt log. The basic idea: I first describe the requirements, then have you draw the structure, then list a plan, then execute one task at a time. Think about how much we should write, and double-check whether the instructor has more specific requirements for this. | Prompt log | `ab8d0db`, `1dfa15a`, `234bdb9`; exam wording on the prompt log quoted (all prompts, actual text, required fields). |
 | 130 | 12-15 03:53 | Claude Code | Credit the review tool as Codex. For the reviewer prompts, write "check the uncommitted changes for problems", expanded or varied as appropriate, and you may add some question-and-interaction prompts. | Prompt log | Codex adopted. Declined to invent prompts: the exam requires the actual prompts, so the reviewer's real prompts are logged instead (section 9). |
 | 131 | 12-15 03:53 | Claude Code | What do you mean by an English translation column? | Prompt log | Explained, with an example. |
 | 132–134 | 12-15 03:54 | Claude Code | Translate all my prompts directly into English, otherwise the instructor can't read them. Record the prompts in English only; the Chinese and English are basically the same. | Prompt log | Log written in English, with a note that the prompts are translations. |
@@ -168,5 +168,5 @@ These prompts were generated by Claude Code, not written by me. They are listed 
 
 | When | Sub-agent | Prompt (summary) | Output |
 |---|---|---|---|
-| 12-15 01:36 | Product images | Find one freely licensed photo per listing (Unsplash, Pexels, Pixabay or Wikimedia Commons only; no faces, brand logos, copyrighted characters or album art); download to a scratch folder, check each image by eye, convert to 800×800 WebP, record source, author and license in CREDITS.md; do not commit. | 20 photos and `CREDITS.md` → `4356b13` |
-| 12-15 01:36 | Style research | Research the visual and UI design of otome games (Light and Night, Mr Love, Love and Deepspace, Tears of Themis); propose a palette with WCAG contrast ratios, fonts, components, motion and three style directions for a student marketplace; never copy game assets. | `docs/design/style-research.md` → `58ba647` |
+| 12-15 01:36 | Product images | Find one freely licensed photo per listing (Unsplash, Pexels, Pixabay or Wikimedia Commons only; no faces, brand logos, copyrighted characters or album art); download to a scratch folder, check each image by eye, convert to 800×800 WebP, record source, author and license in CREDITS.md; do not commit. | 20 photos and `CREDITS.md` → `9f01740` |
+| 12-15 01:36 | Style research | Research the visual and UI design of otome games (Light and Night, Mr Love, Love and Deepspace, Tears of Themis); propose a palette with WCAG contrast ratios, fonts, components, motion and three style directions for a student marketplace; never copy game assets. | `docs/design/style-research.md` → `2631030` |
